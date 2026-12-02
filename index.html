@@ -3,155 +3,314 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier Yofukashi | 個人開発ゲームスタジオ</title>
-  <meta name="description" content="個人開発ブランド「Atelier Yofukashi」の公式サイト。公開予定アプリ『ギルドマスターは眠れない』およびプライバシーポリシーのご案内。">
+  <title>Atelier Yofukashi | Indie Game Studio</title>
+  <meta name="description" content="夜更かししたくなる、じっくり遊べるシミュレーションとRPGを。個人開発スタジオ「Atelier Yofukashi」の公式サイト。">
   <style>
     :root {
-      --bg: #f7f6f2;
-      --surface: #ffffff;
-      --text: #22242a;
-      --muted: #5c6270;
-      --border: #e3e1da;
-      --accent: #7a5c2e;
-      --accent-soft: #f4efe6;
+      --bg-base: #161210;
+      --bg-top: #261E19;
+      --card-bg: #211B18;
+      --border-brass: #7A6238;
+      --border-gold-soft: rgba(212, 175, 55, 0.28);
+      --text-main: #EFE6D5;
+      --text-muted: #B8AA96;
+      --accent-gold: #D4AF37;
+      --accent-gold-hover: #E2C15A;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 420px, var(--bg-base) 100%);
+      color: var(--text-main);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 760px;
+
+    .page-wrap {
+      max-width: 780px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 44px 18px 64px;
     }
-    header {
-      margin-bottom: 32px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+
+    @media (min-width: 600px) {
+      .page-wrap {
+        padding: 64px 28px 80px;
+      }
     }
-    .brand-tag {
+
+    /* ヘッダー */
+    .site-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .studio-label {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 14px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      letter-spacing: 0.02em;
+
+    .site-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 5.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
+
+    .site-catchcopy {
+      margin: 0 auto;
+      max-width: 560px;
+      font-size: clamp(0.9rem, 2.5vw, 1.02rem);
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 26px auto 0;
+      max-width: 320px;
     }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.2rem;
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-brass), transparent);
     }
-    .app-meta {
+
+    .ornament-diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      border: 1px solid var(--accent-gold);
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    /* 二重細線クラシックカード */
+    .classical-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-brass);
+      border-radius: 10px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(212, 175, 55, 0.14);
+    }
+
+    .classical-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 600px) {
+      .classical-card {
+        padding: 34px 36px;
+      }
+    }
+
+    .card-kicker {
       display: inline-block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
     }
-    p {
+
+    .card-title {
       margin: 0 0 14px;
+      font-size: clamp(1.25rem, 3.6vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(122, 98, 56, 0.45);
     }
-    p:last-child {
+
+    .card-text {
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li:last-child {
       margin-bottom: 0;
     }
+
+    .feature-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0.08em;
+      font-size: 0.7rem;
+      color: var(--accent-gold);
+    }
+
+    /* ボタングループ（将来Google Playボタン追加対応） */
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 16px;
+      align-items: center;
     }
+
     .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 8px;
-      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-family: inherit;
       font-size: 0.92rem;
-      font-weight: 600;
-      transition: opacity 0.15s ease;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
     }
-    .btn:hover { opacity: 0.85; }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
+
+    .btn:active {
+      transform: translateY(1px);
     }
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
+
+    .btn-gold {
+      background: linear-gradient(180deg, #DFBE52 0%, #B89128 100%);
+      color: #161210;
+      border: 1px solid #F0D678;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
     }
-    footer {
+
+    .btn-gold:hover {
+      background: linear-gradient(180deg, #E9CA63 0%, #C69E31 100%);
+    }
+
+    .btn-brass-outline {
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-brass);
+    }
+
+    .btn-brass-outline:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--accent-gold);
+    }
+
+    /* メールリンク */
+    .contact-mail {
+      display: inline-block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      padding-bottom: 2px;
+      word-break: break-all;
+    }
+
+    .contact-mail:hover {
+      color: var(--accent-gold-hover);
+      border-bottom-color: var(--accent-gold-hover);
+    }
+
+    /* フッター */
+    .site-footer {
+      text-align: center;
       margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      border-top: 1px solid rgba(122, 98, 56, 0.35);
       font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
     }
-    a { color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="brand-tag">Indie Game Studio</span>
-      <h1>Atelier Yofukashi</h1>
-      <p class="lead">個人開発アプリ・ゲームの公式サイトおよびサポート案内ページです。</p>
+  <div class="page-wrap">
+    <header class="site-header">
+      <span class="studio-label">INDIE GAME STUDIO</span>
+      <h1 class="site-title">Atelier Yofukashi</h1>
+      <p class="site-catchcopy">夜更かししたくなる、じっくり遊べるシミュレーションとRPGを。</p>
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="ornament-diamond"></span>
+      </div>
     </header>
 
     <main>
-      <section class="card" aria-labelledby="app-title">
-        <span class="app-meta">公開予定タイトル / Android（Google Play）</span>
-        <h2 id="app-title">ギルドマスターは眠れない</h2>
-        <p>
-          冒険者たちの編成・派遣・設備投資・クラフトを通じて、小さなギルドを育て上げるファンタジー経営シミュレーションゲームです。
+      <section class="classical-card" aria-labelledby="game-title">
+        <span class="card-kicker">APP / GAME</span>
+        <h2 id="game-title" class="card-title">ギルドマスターは眠れない</h2>
+        <p class="card-text">
+          個性豊かな冒険者たちを雇い、編成・派遣・工房クラフト・派閥交渉を采配する、日次進行型のギルド経営シミュレーションRPGです。
         </p>
+        <ul class="feature-list">
+          <li>特命部隊の指揮と、受付嬢による自律出撃のハイブリッド運営</li>
+          <li>裏オートバトル・性格相性・パッシブスキルのひらめきによる育成</li>
+          <li>素材採取・工房クラフト・依頼掲示板・5大派閥の友好度と治安管理</li>
+          <li>技術研究ツリーと3ルートのエンディング（クリア後エンドレス対応）</li>
+        </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="/sleepless-guild/privacy">プライバシーポリシーを見る</a>
+          <!-- 将来 Google Play ストアURLを追加する場合：
+          <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=..." target="_blank" rel="noopener noreferrer">Google Play で見る</a>
+          -->
+          <a class="btn btn-brass-outline" href="/sleepless-guild/privacy/">プライバシーポリシー</a>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="contact-title">
-        <h2 id="contact-title">お問い合わせ</h2>
-        <p>
-          アプリに関するご質問・不具合のご報告・各種お問い合わせは、以下のメールアドレスまでご連絡ください。
+      <section class="classical-card" aria-labelledby="support-title">
+        <span class="card-kicker">SUPPORT</span>
+        <h2 id="support-title" class="card-title">お問い合わせ</h2>
+        <p class="card-text">
+          アプリの不具合報告、ご意見・ご要望、その他のお問い合わせは以下のメールアドレスまでご連絡ください。
         </p>
-        <p>
-          連絡先：<a href="mailto:atelier.yofukashi@gmail.com">atelier.yofukashi@gmail.com</a>
+        <p style="margin: 0;">
+          <a class="contact-mail" href="mailto:atelier.yofukashi@gmail.com">atelier.yofukashi@gmail.com</a>
         </p>
       </section>
     </main>
 
-    <footer>
-      <span>&copy; 2026 Atelier Yofukashi</span>
-      <a href="/sleepless-guild/privacy">『ギルドマスターは眠れない』プライバシーポリシー</a>
+    <footer class="site-footer">
+      <p style="margin: 0;">&copy; 2026 Atelier Yofukashi</p>
     </footer>
   </div>
 </body>
