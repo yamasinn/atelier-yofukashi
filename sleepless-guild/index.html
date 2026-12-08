@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ギルドマスターは眠れない | Atelier Yofukashi</title>
+  <meta name="description" content="日次進行型ギルド経営シミュレーションRPG『ギルドマスターは眠れない』公式サイト。編成・自律出撃・スキルひらめき・技術研究・5大派閥・3ルートエンディング搭載。">
+  <meta property="og:title" content="ギルドマスターは眠れない | Atelier Yofukashi">
+  <meta property="og:description" content="夜更けの執務室で、個性豊かな冒険者たちを導くギルド経営シミュレーションRPG。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/images/hero_bg.jpg">
+  <link rel="icon" type="image/jpeg" href="/images/app_icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #161210;
+      --bg-deep: #100D0B;
+      --bg-top: #261E19;
+      --card-bg: #211B18;
+      --border-brass: #7A6238;
+      --border-gold-soft: rgba(212, 175, 55, 0.28);
+      --text-main: #EFE6D5;
+      --text-muted: #B8AA96;
+      --accent-gold: #D4AF37;
+      --accent-gold-bright: #E9CA63;
+      --sage: #6B8E6E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 900px 420px at 50% 0%, rgba(212, 175, 55, 0.08), transparent 70%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 560px, var(--bg-deep) 100%);
+      color: var(--text-main);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ナビゲーション */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(22, 18, 16, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(122, 98, 56, 0.45);
+    }
+
+    .top-nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: "Cinzel", "Noto Sans JP", sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .nav-back:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        gap: 9px;
+      }
+      .nav-links a {
+        font-size: 0.72rem;
+      }
+    }
+
+    /* ヒーロー */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1.5px solid var(--border-brass);
+      background-color: #130F0D;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("/images/hero_bg.jpg");
+      background-size: cover;
+      background-position: center 35%;
+      opacity: 0.36;
+      filter: saturate(0.9) contrast(1.06);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(230, 160, 65, 0.14) 0%, rgba(22, 18, 16, 0.74) 58%, rgba(16, 13, 11, 0.96) 100%),
+        linear-gradient(180deg, rgba(22, 18, 16, 0.5) 0%, rgba(22, 18, 16, 0.94) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 46px 18px 54px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .hero-inner {
+        padding: 68px 32px 74px;
+        grid-template-columns: 176px 1fr;
+        text-align: left;
+        gap: 34px;
+      }
+    }
+
+    .hero-icon {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto;
+      border-radius: 26px;
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 720px) {
+      .hero-icon {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    .kicker-pill {
+      display: inline-block;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      background: rgba(212, 175, 55, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 5.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: clamp(0.9rem, 2.3vw, 0.98rem);
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    @media (min-width: 720px) {
+      .badge-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .pill-badge {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--accent-gold-bright);
+    }
+
+    .pill-badge.sage {
+      border-color: rgba(107, 142, 110, 0.55);
+      background: rgba(107, 142, 110, 0.14);
+      color: #B9DFBD;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 720px) {
+      .actions {
+        justify-content: flex-start;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #DFBE52 0%, #B89128 100%);
+      color: #161210;
+      border: 1px solid #F0D678;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(180deg, #E9CA63 0%, #C69E31 100%);
+    }
+
+    .btn-brass-outline {
+      background: rgba(212, 175, 55, 0.07);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-brass);
+    }
+
+    .btn-brass-outline:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--accent-gold);
+    }
+
+    .btn-muted-tag {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px dashed rgba(122, 98, 56, 0.55);
+      cursor: default;
+    }
+
+    /* コンテナ & クラシックカード */
+    .page-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 18px 68px;
+    }
+
+    @media (min-width: 640px) {
+      .page-wrap {
+        padding: 52px 28px 84px;
+      }
+    }
+
+    .classical-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(42, 34, 30, 0.92) 0%, var(--card-bg) 100%);
+      border: 1.5px solid var(--border-brass);
+      border-radius: 12px;
+      padding: 24px 18px;
+      margin-bottom: 26px;
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(212, 175, 55, 0.16);
+    }
+
+    .classical-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .classical-card {
+        padding: 34px 36px;
+      }
+    }
+
+    .card-kicker {
+      display: inline-block;
+      font-family: "Cinzel", "Noto Sans JP", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      margin: 0 0 16px;
+      font-size: clamp(1.24rem, 3.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(122, 98, 56, 0.45);
+    }
+
+    .card-text {
+      margin: 0 0 16px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      line-height: 1.85;
+    }
+
+    .card-text.muted {
+      color: var(--text-muted);
+    }
+
+    /* 世界観＆受付嬢 */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 660px) {
+      .story-grid {
+        grid-template-columns: 140px 1fr;
+        gap: 26px;
+      }
+    }
+
+    .receptionist-img {
+      width: 132px;
+      height: 164px;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .story-quote {
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent-gold);
+      background: rgba(16, 13, 11, 0.48);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    /* 4つの特徴 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .feature-box {
+      background: rgba(16, 13, 11, 0.54);
+      border: 1px solid rgba(122, 98, 56, 0.55);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .feature-num {
+      font-family: "Cinzel", serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .feature-heading {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .feature-desc {
+      margin: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.78;
+    }
+
+    /* スクリーンショット */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .shot-card {
+      background: rgba(16, 13, 11, 0.72);
+      border: 1px solid rgba(122, 98, 56, 0.55);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .shot-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .shot-thumb {
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .shot-caption {
+      margin: 8px 2px 2px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ドット絵・アート展示 */
+    .pixel-showcase-title {
+      margin: 6px 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-gold-bright);
+    }
+
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .pixel-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pixel-card {
+      background: rgba(16, 13, 11, 0.6);
+      border: 1px solid rgba(122, 98, 56, 0.45);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .pixel-sprite {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .pixel-label {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .pixel-sub {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* 開発状況・導線 */
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .status-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+    }
+
+    .info-box {
+      background: rgba(16, 13, 11, 0.48);
+      border: 1px solid rgba(122, 98, 56, 0.42);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      color: var(--accent-gold-bright);
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .spec-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(122, 98, 56, 0.25);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .spec-list li:last-child {
+      border-bottom: none;
+    }
+
+    .spec-list strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .contact-mail {
+      display: inline-block;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      padding-bottom: 2px;
+      word-break: break-all;
+    }
+
+    .contact-mail:hover {
+      color: var(--accent-gold-bright);
+    }
+
+    .site-footer {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(122, 98, 56, 0.35);
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ライトボックス */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 8, 7, 0.88);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 440px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .lightbox-caption {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-close {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-brass);
+      border-radius: 6px;
+      padding: 6px 18px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="ページ内ナビゲーション">
+    <div class="top-nav-inner">
+      <a class="nav-back" href="/">&larr; Atelier Yofukashi</a>
+      <div class="nav-links">
+        <a href="#story">世界観</a>
+        <a href="#features">システム</a>
+        <a href="#visuals">画面・ドット絵</a>
+        <a href="#status">開発状況</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <img class="hero-icon" src="/images/app_icon.jpg" alt="ギルドマスターは眠れない アプリアイコン">
+      <div>
+        <span class="kicker-pill">SLEEPLESS GUILD MANAGEMENT RPG</span>
+        <h1 class="hero-title">ギルドマスターは眠れない</h1>
+        <p class="hero-sub">
+          ランプの灯りの下で、もう一日だけ。<br>
+          個性豊かな冒険者たちの編成・自律出撃・育成・工房クラフト・派閥交渉を采配し、迫りくる危機と3つの結末に挑む、日次進行型ギルド経営シミュレーションRPG。
+        </p>
+        <div class="badge-row">
+          <span class="pill-badge">日次進行シミュレーションRPG</span>
+          <span class="pill-badge sage">Android / ブラウザ対応予定</span>
+          <span class="pill-badge">ソロ専用・じっくりやり込み</span>
+        </div>
+        <div class="actions">
+          <!-- 将来 Google Play ストアURLを追加する場合：
+          <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=..." target="_blank" rel="noopener noreferrer">Google Play でダウンロード</a>
+          -->
+          <span class="btn btn-muted-tag">Google Play 公開準備中</span>
+          <a class="btn btn-gold" href="#visuals">画面・アートを見る</a>
+          <a class="btn btn-brass-outline" href="/sleepless-guild/privacy/">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- 世界観紹介 -->
+    <section id="story" class="classical-card" aria-labelledby="story-title">
+      <span class="card-kicker">WORLD &amp; STORY</span>
+      <h2 id="story-title" class="card-title">眠れない夜のギルド執務室から</h2>
+      <div class="story-grid">
+        <img class="receptionist-img" src="/images/receptionist.png" alt="ギルドの受付嬢">
+        <div>
+          <blockquote class="story-quote">
+            夜更けのカウンターに積まれた依頼書と、遠征から届いたばかりの報告書。<br>
+            「マスター、明日はどの森へ送り出しましょうか？ ――もちろん、お夜食の用意もできていますよ！」
+          </blockquote>
+          <p class="card-text muted" style="margin-bottom: 0;">
+            あなたは新米ギルドマスターとなり、性格も得意分野も異なる冒険者たちを雇い入れます。
+            危険な森や古代遺跡への派遣、装備の鍛造、街の5大派閥との関係調整を1日単位で積み重ね、やがて王都を揺るがす全3章の「大型クライシス」へ立ち向かうことになります。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ゲーム特徴 -->
+    <section id="features" class="classical-card" aria-labelledby="features-title">
+      <span class="card-kicker">GAME FEATURES</span>
+      <h2 id="features-title" class="card-title">じっくり夜更かししたくなる4つの軸</h2>
+      <div class="features-grid">
+        <article class="feature-box">
+          <div class="feature-num">01 / COMMAND &amp; AUTONOMY</div>
+          <h3 class="feature-heading">特命部隊の指揮 × 受付嬢の自律出撃</h3>
+          <p class="feature-desc">
+            重要な依頼や強敵エリアには「特命部隊」を手動編成して出撃。拠点に残ったメンバーも、受付嬢の3方針や各自の性格に応じて自律出撃・クラフト・調査研究・警備をこなします。
+          </p>
+        </article>
+        <article class="feature-box">
+          <div class="feature-num">02 / BUILD &amp; INSPIRATION</div>
+          <h3 class="feature-heading">性格・スキルひらめき・系統共鳴</h3>
+          <p class="feature-desc">
+            遠征先ではターン制の裏オートバトルを展開。戦いや日々の作業の中でパッシブスキルを「ひらめき」、性格とスキルの組み合わせで発動する「系統共鳴」と上位職への転職でエースを育てます。
+          </p>
+        </article>
+        <article class="feature-box">
+          <div class="feature-num">03 / CRAFT &amp; RESEARCH</div>
+          <h3 class="feature-heading">素材採取・工房クラフト・DAG技術研究</h3>
+          <p class="feature-desc">
+            9つの探索エリアで得た素材から、条件付きOPが宿る武器・防具・霊薬を製造。研究ポイントでツリー型「ギルドの知恵袋」を解放すると、探索効率から戦闘・経済までギルド全体が強化されます。
+          </p>
+        </article>
+        <article class="feature-box">
+          <div class="feature-num">04 / FACTIONS &amp; 3 ENDINGS</div>
+          <h3 class="feature-heading">5大派閥とクライシス・3ルート＆エンドレス</h3>
+          <p class="feature-desc">
+            守備隊・商業ギルド・黒帆商会など5派閥の友好度と街の治安を管理しながら、全3章の「大型クライシス」を攻略。戦闘・商業・叡智の3ルートエンディングに加え、クリア後のエンドレス継続にも対応しています。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- スクリーンショット & ドット絵展示 -->
+    <section id="visuals" class="classical-card" aria-labelledby="visuals-title">
+      <span class="card-kicker">SCREENSHOTS &amp; PIXEL ART</span>
+      <h2 id="visuals-title" class="card-title">ゲーム画面・ドット絵アート展示</h2>
+
+      <div class="gallery-grid">
+        <button type="button" class="shot-card" data-full="/images/ss_01.jpg" data-caption="ランタンが灯るタイトル画面">
+          <img class="shot-thumb" src="/images/ss_01.jpg" alt="タイトル画面のスクリーンショット" loading="lazy">
+          <div class="shot-caption">タイトル画面</div>
+        </button>
+        <button type="button" class="shot-card" data-full="/images/ss_02.jpg" data-caption="拠点ホーム：経営サマリーと日報">
+          <img class="shot-thumb" src="/images/ss_02.jpg" alt="拠点ホーム画面のスクリーンショット" loading="lazy">
+          <div class="shot-caption">拠点ホーム</div>
+        </button>
+        <button type="button" class="shot-card" data-full="/images/ss_03.jpg" data-caption="派遣タブ：ワールドマップ＆パーティ編成">
+          <img class="shot-thumb" src="/images/ss_03.jpg" alt="ワールドマップ派遣画面のスクリーンショット" loading="lazy">
+          <div class="shot-caption">ワールドマップ</div>
+        </button>
+        <button type="button" class="shot-card" data-full="/images/ss_04.jpg" data-caption="クラン：育成・装備・系統共鳴">
+          <img class="shot-thumb" src="/images/ss_04.jpg" alt="メンバー育成画面のスクリーンショット" loading="lazy">
+          <div class="shot-caption">メンバー育成</div>
+        </button>
+        <button type="button" class="shot-card" data-full="/images/ss_05.jpg" data-caption="工房・研究：装備クラフトと技術ツリー">
+          <img class="shot-thumb" src="/images/ss_05.jpg" alt="工房クラフト画面のスクリーンショット" loading="lazy">
+          <div class="shot-caption">工房クラフト</div>
+        </button>
+      </div>
+
+      <h3 class="pixel-showcase-title">拠点で動くドット絵キャラクターたち</h3>
+      <div class="pixel-grid">
+        <div class="pixel-card">
+          <img class="pixel-sprite" src="/images/dot_idle.png" alt="受付嬢ドット絵 待機">
+          <div class="pixel-label">受付嬢（めもめも）</div>
+          <div class="pixel-sub">日々の報告書を整理中</div>
+        </div>
+        <div class="pixel-card">
+          <img class="pixel-sprite" src="/images/dot_sweep.png" alt="受付嬢ドット絵 お掃除">
+          <div class="pixel-label">受付嬢（お掃除）</div>
+          <div class="pixel-sub">カウンター周りを清掃</div>
+        </div>
+        <div class="pixel-card">
+          <img class="pixel-sprite" src="/images/dot_sleep.png" alt="受付嬢ドット絵 居眠り">
+          <div class="pixel-label">受付嬢（うとうと）</div>
+          <div class="pixel-sub">夜更かししすぎて居眠り</div>
+        </div>
+        <div class="pixel-card">
+          <img class="pixel-sprite" src="/images/owl_idle.png" alt="フクロウ郵便屋さん ドット絵">
+          <div class="pixel-label">フクロウ郵便屋さん</div>
+          <div class="pixel-sub">お知らせや特典をお届け</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 開発状況・導線 -->
+    <section id="status" class="classical-card" aria-labelledby="status-title">
+      <span class="card-kicker">STATUS &amp; SUPPORT</span>
+      <h2 id="status-title" class="card-title">開発状況・各種リンク・お問い合わせ</h2>
+      <div class="status-grid">
+        <div class="info-box">
+          <h3>作品情報・開発状況</h3>
+          <ul class="spec-list">
+            <li><span>タイトル</span><strong>ギルドマスターは眠れない</strong></li>
+            <li><span>ジャンル</span><strong>ギルド経営シミュレーションRPG</strong></li>
+            <li><span>対応予定</span><strong>Android（Google Play） / Web</strong></li>
+            <li><span>開発状況</span><strong>リリース準備・事前登録展開中</strong></li>
+          </ul>
+          <div class="actions" style="margin-top: 14px; justify-content: flex-start;">
+            <!-- 将来 X (旧Twitter) 公式アカウントURLを追加する場合：
+            <a class="btn btn-brass-outline" href="https://x.com/..." target="_blank" rel="noopener noreferrer">公式 X（最新情報）</a>
+            -->
+            <span class="btn btn-muted-tag" style="padding: 8px 12px; font-size: 0.8rem;">公式 X（準備中）</span>
+            <a class="btn btn-brass-outline" style="padding: 8px 12px; font-size: 0.8rem;" href="/sleepless-guild/privacy/">プライバシーポリシー</a>
+          </div>
+        </div>
+        <div class="info-box">
+          <h3>お問い合わせ・不具合報告</h3>
+          <p class="card-text muted" style="font-size: 0.86rem; margin-bottom: 12px;">
+            ご意見・ご要望・不具合のご報告、メディア掲載等に関するお問い合わせは、以下のメールアドレスまでご連絡ください。
+          </p>
+          <p style="margin: 0 0 14px;">
+            <a class="contact-mail" href="mailto:atelier.yofukashi@gmail.com">atelier.yofukashi@gmail.com</a>
+          </p>
+          <a class="btn btn-brass-outline" style="padding: 8px 14px; font-size: 0.82rem;" href="/">Atelier Yofukashi トップへ戻る</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Atelier Yofukashi</a>
+        <a href="#story">世界観</a>
+        <a href="#features">システム</a>
+        <a href="/sleepless-guild/privacy/">プライバシーポリシー</a>
+        <a href="mailto:atelier.yofukashi@gmail.com">お問い合わせ</a>
+      </div>
+      <p style="margin: 0;">&copy; 2026 Atelier Yofukashi</p>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <button id="lightbox-close" type="button" class="lightbox-close">閉じる</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbCaption = document.getElementById("lightbox-caption");
+      const lbClose = document.getElementById("lightbox-close");
+
+      document.querySelectorAll(".shot-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          lbImg.src = card.getAttribute("data-full");
+          lbImg.alt = card.getAttribute("data-caption") || "";
+          lbCaption.textContent = card.getAttribute("data-caption") || "";
+          lightbox.classList.add("open");
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lbImg.src = "";
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
