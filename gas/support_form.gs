@@ -12,6 +12,7 @@
  */
 
 const ADMIN_EMAIL = 'atelier.yofukashi@gmail.com';
+const SPREADSHEET_ID = '1xqAsUEX_lm1orude_RaAseoaYaHL5TZhDHlyIHBCJk8';
 const SHEET_NAME = 'お問い合わせ';
 
 function doPost(e) {
@@ -67,7 +68,9 @@ function doPost(e) {
 }
 
 function appendToSheet_(rowValues) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SPREADSHEET_ID
+    ? SpreadsheetApp.openById(SPREADSHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
