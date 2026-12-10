@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サポート・お問い合わせ | ギルドマスターは眠れない - Atelier Yofukashi</title>
+  <meta name="description" content="アプリ『ギルドマスターは眠れない』（開発者：Atelier Yofukashi）のサポート・お問い合わせページ。不具合報告やご意見・ご要望をお送りいただけます。">
+  <link rel="icon" type="image/jpeg" href="/images/app_icon.jpg">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --text: #22242a;
+      --muted: #5c6270;
+      --border: #e3e1da;
+      --accent: #7a5c2e;
+      --accent-hover: #634922;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --danger-border: #fecdca;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .breadcrumb {
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    @media (min-width: 600px) {
+      article {
+        padding: 36px 36px;
+      }
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.8vw, 1.85rem);
+      line-height: 1.4;
+    }
+    .meta {
+      margin: 0 0 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.12rem;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    a {
+      color: var(--accent);
+      word-break: break-word;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .badge-required,
+    .badge-optional {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .badge-required {
+      background: #fdf2f2;
+      color: var(--danger);
+      border: 1px solid #f8d7da;
+    }
+    .badge-optional {
+      background: #f3f4f6;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5d2c8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 92, 46, 0.15);
+    }
+    .form-control[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+    .form-hint {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .field-error {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--danger);
+      display: none;
+    }
+    .field-error.visible {
+      display: block;
+    }
+    .honeypot {
+      display: none;
+    }
+    .submit-row {
+      margin-top: 24px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    @media (min-width: 600px) {
+      .btn-submit {
+        width: auto;
+        min-width: 220px;
+      }
+    }
+    .btn-submit:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .status-banner {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .status-banner.visible {
+      display: block;
+    }
+    .status-banner.success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+    .status-banner.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .page-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="/">Atelier Yofukashi</a> &gt; <a href="/sleepless-guild/">ギルドマスターは眠れない</a> &gt; サポート・お問い合わせ
+    </nav>
+
+    <article>
+      <h1>サポート・お問い合わせ</h1>
+      <p class="meta">
+        アプリ名：ギルドマスターは眠れない<br>
+        開発者：Atelier Yofukashi
+      </p>
+
+      <p>
+        『ギルドマスターは眠れない』に関する不具合の報告、ご意見・ご要望、課金・購入についてのお問い合わせは、以下のフォームよりお送りください。
+      </p>
+
+      <h2>お問い合わせフォーム</h2>
+      <form id="support-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="category">
+            種別<span class="badge-required">必須</span>
+          </label>
+          <select class="form-control" id="category" name="category" required>
+            <option value="">選択してください</option>
+            <option value="不具合報告">不具合報告</option>
+            <option value="ご意見・ご要望">ご意見・ご要望</option>
+            <option value="課金・購入について">課金・購入について</option>
+            <option value="その他">その他</option>
+          </select>
+          <p class="field-error" id="category-error">種別を選択してください。</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="app-version">
+            アプリバージョン<span class="badge-optional">任意</span>
+          </label>
+          <input
+            class="form-control"
+            type="text"
+            id="app-version"
+            name="appVersion"
+            placeholder="例：1.0.0"
+            maxlength="40"
+            autocomplete="off"
+          >
+          <p class="form-hint">アプリ内の設定画面等からアクセスされた場合は自動で入力されます。</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">
+            お問い合わせ内容<span class="badge-required">必須</span>
+          </label>
+          <textarea
+            class="form-control"
+            id="message"
+            name="message"
+            placeholder="発生した状況や手順、ご意見・ご要望などをご記入ください。"
+            maxlength="4000"
+            required
+          ></textarea>
+          <p class="field-error" id="message-error">お問い合わせ内容を入力してください。</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">
+            返信先メールアドレス<span class="badge-optional">任意</span>
+          </label>
+          <input
+            class="form-control"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@email.com"
+            maxlength="254"
+            autocomplete="email"
+          >
+          <p class="form-hint">返信をご希望の場合はご入力ください。</p>
+          <p class="field-error" id="email-error">有効なメールアドレスの形式で入力してください。</p>
+        </div>
+
+        <!-- スパム対策用ハニーポット -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-submit" id="submit-btn">送信する</button>
+        </div>
+
+        <div class="status-banner" id="status-banner" role="status" aria-live="polite"></div>
+      </form>
+
+      <footer class="page-footer">
+        <span>Atelier Yofukashi</span>
+        <div class="footer-links">
+          <a href="/sleepless-guild/">作品トップ</a>
+          <a href="/sleepless-guild/privacy/">プライバシーポリシー</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      // GAS WebアプリのエンドポイントURL（デプロイ後に差し替えてください）
+      const GAS_URL = 'YOUR_GAS_WEBAPP_URL';
+
+      const form = document.getElementById('support-form');
+      const categoryEl = document.getElementById('category');
+      const versionEl = document.getElementById('app-version');
+      const messageEl = document.getElementById('message');
+      const emailEl = document.getElementById('email');
+      const honeypotEl = document.getElementById('website');
+      const submitBtn = document.getElementById('submit-btn');
+      const statusBanner = document.getElementById('status-banner');
+
+      const categoryError = document.getElementById('category-error');
+      const messageError = document.getElementById('message-error');
+      const emailError = document.getElementById('email-error');
+
+      // URLクエリ ?v= からアプリバージョンを自動入力
+      const params = new URLSearchParams(window.location.search);
+      const versionParam = params.get('v');
+      if (versionParam) {
+        versionEl.value = versionParam.trim();
+      }
+
+      let isSubmitting = false;
+
+      function setFieldError(inputEl, errorEl, hasError) {
+        if (hasError) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          errorEl.classList.add('visible');
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          errorEl.classList.remove('visible');
+        }
+      }
+
+      function showStatus(type, text) {
+        statusBanner.className = 'status-banner visible ' + type;
+        statusBanner.textContent = text;
+      }
+
+      function clearStatus() {
+        statusBanner.className = 'status-banner';
+        statusBanner.textContent = '';
+      }
+
+      function validateForm() {
+        let valid = true;
+
+        const categoryVal = categoryEl.value.trim();
+        if (!categoryVal) {
+          setFieldError(categoryEl, categoryError, true);
+          valid = false;
+        } else {
+          setFieldError(categoryEl, categoryError, false);
+        }
+
+        const messageVal = messageEl.value.trim();
+        if (!messageVal) {
+          setFieldError(messageEl, messageError, true);
+          valid = false;
+        } else {
+          setFieldError(messageEl, messageError, false);
+        }
+
+        const emailVal = emailEl.value.trim();
+        if (emailVal && !emailEl.checkValidity()) {
+          setFieldError(emailEl, emailError, true);
+          valid = false;
+        } else {
+          setFieldError(emailEl, emailError, false);
+        }
+
+        return valid;
+      }
+
+      categoryEl.addEventListener('change', function () {
+        if (categoryEl.value.trim()) {
+          setFieldError(categoryEl, categoryError, false);
+        }
+      });
+
+      messageEl.addEventListener('input', function () {
+        if (messageEl.value.trim()) {
+          setFieldError(messageEl, messageError, false);
+        }
+      });
+
+      emailEl.addEventListener('input', function () {
+        const val = emailEl.value.trim();
+        if (!val || emailEl.checkValidity()) {
+          setFieldError(emailEl, emailError, false);
+        }
+      });
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (isSubmitting) return;
+
+        clearStatus();
+
+        // スパム対策ハニーポットに入力がある場合は送信を無視
+        if (honeypotEl.value.trim() !== '') {
+          return;
+        }
+
+        if (!validateForm()) {
+          showStatus('error', '入力内容に不備があります。必須項目をご確認ください。');
+          return;
+        }
+
+        if (!GAS_URL || GAS_URL === 'YOUR_GAS_WEBAPP_URL') {
+          showStatus('error', '現在フォームの送信先が未設定です。しばらくしてからお試しいただくか、プライバシーポリシー記載のメールアドレスまでご連絡ください。');
+          return;
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送信中...';
+
+        const payload = {
+          category: categoryEl.value.trim(),
+          appVersion: versionEl.value.trim(),
+          message: messageEl.value.trim(),
+          email: emailEl.value.trim(),
+          website: honeypotEl.value.trim(),
+          userAgent: navigator.userAgent,
+          submittedAt: new Date().toISOString()
+        };
+
+        try {
+          const response = await fetch(GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          let result = null;
+          try {
+            result = await response.json();
+          } catch (_) {
+            // JSON以外の200応答でも正常完了とみなす
+          }
+
+          if (result && result.ok === false) {
+            throw new Error(result.error || 'Server returned error');
+          }
+
+          form.reset();
+          if (versionParam) {
+            versionEl.value = versionParam.trim();
+          }
+          showStatus('success', 'お問い合わせを送信しました。ご協力ありがとうございます。');
+        } catch (err) {
+          showStatus('error', '送信に失敗しました。通信環境をご確認のうえ、時間をおいて再度お試しください。');
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '送信する';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
