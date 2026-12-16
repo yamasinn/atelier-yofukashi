@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>プライバシーポリシー | ギルドマスターは眠れない - Atelier Yofukashi</title>
-  <meta name="description" content="アプリ『ギルドマスターは眠れない』（開発者：Atelier Yofukashi）のプライバシーポリシー。">
+  <title>プライバシーポリシー / Privacy Policy | ギルドマスターは眠れない (Guild Master Can't Sleep) - Atelier Yofukashi</title>
+  <meta name="description" content="アプリ『ギルドマスターは眠れない』（Guild Master Can't Sleep / 開発者：夜更かし工房・Atelier Yofukashi）のプライバシーポリシー（日本語 / English）。">
   <link rel="icon" type="image/jpeg" href="/images/app_icon.jpg">
   <style>
     :root {
@@ -14,8 +14,12 @@
       --muted: #5c6270;
       --border: #e3e1da;
       --accent: #7a5c2e;
+      --accent-soft: rgba(122, 92, 46, 0.08);
     }
     * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
@@ -28,8 +32,15 @@
       margin: 0 auto;
       padding: 36px 20px 64px;
     }
-    .breadcrumb {
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
       margin-bottom: 16px;
+    }
+    .breadcrumb {
       font-size: 0.88rem;
       color: var(--muted);
     }
@@ -40,20 +51,59 @@
     .breadcrumb a:hover {
       text-decoration: underline;
     }
+    .lang-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .lang-nav a {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .lang-nav a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
     article {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 28px 24px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
+    }
+    article + article {
+      margin-top: 28px;
     }
     @media (min-width: 600px) {
       article {
         padding: 36px 36px;
       }
     }
-    h1 {
+    .lang-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 2px 9px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    h1,
+    h2.policy-title {
       margin: 0 0 8px;
+      padding-left: 0;
+      border-left: none;
       font-size: clamp(1.45rem, 3.8vw, 1.85rem);
       line-height: 1.4;
     }
@@ -64,7 +114,8 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
-    h2 {
+    article h2:not(.policy-title),
+    article h3.clause-heading {
       margin: 28px 0 10px;
       font-size: 1.12rem;
       padding-left: 10px;
@@ -83,6 +134,7 @@
     a {
       color: var(--accent);
       word-break: break-word;
+      overflow-wrap: anywhere;
     }
     .signature {
       margin-top: 28px;
@@ -90,37 +142,60 @@
       border-top: 1px solid var(--border);
       font-size: 0.92rem;
       color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+    }
+    .signature-jump {
+      font-size: 0.86rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .signature-jump:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <nav class="breadcrumb" aria-label="パンくずリスト">
-      <a href="/">Atelier Yofukashi</a> &gt; ギルドマスターは眠れない &gt; プライバシーポリシー
-    </nav>
+    <div class="top-bar">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">Atelier Yofukashi</a> &gt; <a href="/sleepless-guild/">ギルドマスターは眠れない</a> &gt; プライバシーポリシー
+      </nav>
+      <nav class="lang-nav" aria-label="Language navigation">
+        <a href="#ja">日本語</a>
+        <a href="#en" lang="en">English</a>
+      </nav>
+    </div>
 
-    <article>
+    <article id="ja" lang="ja">
+      <span class="lang-label">日本語</span>
       <h1>プライバシーポリシー</h1>
       <p class="meta">
         アプリ名：ギルドマスターは眠れない<br>
-        開発者：Atelier Yofukashi
+        開発者：夜更かし工房（Atelier Yofukashi）
       </p>
 
       <p>
-        Atelier Yofukashi（以下「当方」といいます）は、スマートフォン向けアプリケーション『ギルドマスターは眠れない』（以下「本アプリ」といいます）における利用者情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。
+        夜更かし工房（Atelier Yofukashi、以下「当方」といいます）は、スマートフォン向けアプリケーション『ギルドマスターは眠れない』（以下「本アプリ」といいます）における利用者情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。
       </p>
 
-      <h2>1. 個人情報の収集について</h2>
+      <h2>1. 個人情報の収集・外部送信について</h2>
       <p>
-        当方は、お問い合わせメールにてご連絡いただく場合を除き、本アプリを通じて利用者の氏名、住所、電話番号、メールアドレス等の個人を特定できる情報を独自に収集・保持いたしません。
+        当方は、お問い合わせメールやサポートフォーム等にてご連絡いただく場合を除き、本アプリを通じて利用者の氏名、住所、電話番号、メールアドレス等の個人を特定できる情報を独自に収集、外部送信、または保持いたしません。
       </p>
       <p>
-        なお、本アプリのセーブデータや設定情報等は、原則として利用者の端末内にのみ保存されます。
+        お問い合わせに際してご提供いただいた情報は、お問い合わせへの回答およびサポート対応のためにのみ利用し、法令に基づく場合を除き第三者に提供いたしません。
+      </p>
+      <p>
+        なお、本アプリのセーブデータや設定情報等は、原則として利用者の端末内にのみ保存され、当方のサーバーへ送信されることはありません。
       </p>
 
       <h2>2. 広告配信（Google AdMob）について</h2>
       <p>
-        本アプリでは、第三者配信の広告サービスとして Google AdMob を利用する場合があります。広告配信事業者は、利用者の興味に応じた広告を表示するため、端末情報や広告ID（Advertising ID）などの情報を自動的に取得することがあります。
+        本アプリでは、第三者配信の広告サービスとして Google AdMob（Google LLC 提供）を利用する場合があります。広告配信事業者は、広告の配信および利用者の興味に応じた広告表示のため、端末情報や広告ID（Advertising ID）などの情報を自動的に取得・送信することがあります。
       </p>
       <p>
         Google による情報の収集・利用方法および広告設定の詳細については、以下の Google 広告に関するポリシーをご確認ください。
@@ -134,7 +209,7 @@
 
       <h2>3. アプリ内課金（Google Play 課金システム）について</h2>
       <p>
-        本アプリでは、デジタルコンテンツ等の購入にあたり、Google Play のアプリ内課金システム（Google Play Billing）を利用する場合があります。決済処理は Google LLC が提供するシステムを通じて行われ、当方がクレジットカード番号等の決済情報を直接取得・保存することはありません。
+        本アプリでは、デジタルコンテンツ等の購入にあたり、Google Play のアプリ内課金システム（Google Play Billing / Google LLC 提供）を利用する場合があります。決済処理は Google LLC が提供するシステムを通じて行われ、当方がクレジットカード番号等の決済情報を直接取得・保存することはありません。
       </p>
       <p>
         Google における情報の取り扱いについては、以下の Google プライバシーポリシーをご確認ください。
@@ -146,27 +221,140 @@
         </li>
       </ul>
 
-      <h2>4. 免責事項</h2>
+      <h2>4. Google Play ゲームサービス（Google Play Games Services）について</h2>
+      <p>
+        本アプリでは、実績の解除・同期等のゲーム連携機能を提供するため、Google Play ゲームサービス（Google Play Games Services / Google LLC 提供）を利用する場合があります。同サービスの利用に伴い、プレイヤーIDや実績達成状況等の情報が Google LLC のシステムを通じて処理されることがあります。
+      </p>
+      <p>
+        Google における情報の取り扱いについては、以下の Google プライバシーポリシーをご確認ください。
+      </p>
+      <ul>
+        <li>
+          Google プライバシーポリシー：<br>
+          <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=ja</a>
+        </li>
+      </ul>
+
+      <h2>5. 免責事項</h2>
       <p>
         当方は、本アプリが利用者の特定の目的に適合すること、期待する機能・正確性・有用性を有することについて保証するものではありません。本アプリの利用により利用者に生じた損害について、当方に故意または重過失がある場合を除き、一切の責任を負いかねます。
       </p>
 
-      <h2>5. プライバシーポリシーの変更</h2>
+      <h2>6. プライバシーポリシーの変更</h2>
       <p>
         当方は、法令の改正や本アプリの機能追加等に伴い、本ポリシーの内容を適宜見直し、予告なく改定することがあります。変更後のプライバシーポリシーは、本ページに掲載した時点から効力を生じるものとします。
       </p>
 
-      <h2>6. お問い合わせ窓口</h2>
+      <h2>7. お問い合わせ窓口</h2>
       <p>
         本ポリシーおよび本アプリに関するお問い合わせは、以下の窓口までご連絡ください。
       </p>
       <ul>
-        <li>開発者：Atelier Yofukashi</li>
+        <li>開発者：夜更かし工房（Atelier Yofukashi）</li>
         <li>メールアドレス：<a href="mailto:atelier.yofukashi@gmail.com">atelier.yofukashi@gmail.com</a></li>
+        <li>サポート・お問い合わせフォーム：<a href="/sleepless-guild/support/">https://atelier-yofukashi.vercel.app/sleepless-guild/support/</a></li>
       </ul>
 
       <div class="signature">
-        制定日：2026年12月2日
+        <div>
+          制定日：2026年12月2日<br>
+          最終改定日：2026年12月17日
+        </div>
+        <a class="signature-jump" href="#en" lang="en">English version &darr;</a>
+      </div>
+    </article>
+
+    <article id="en" lang="en">
+      <span class="lang-label">ENGLISH</span>
+      <h2 class="policy-title">Privacy Policy</h2>
+      <p class="meta">
+        App Name: Guild Master Can't Sleep<br>
+        Developer: Atelier Yofukashi
+      </p>
+
+      <p>
+        Atelier Yofukashi ("we," "us," or "our") establishes this Privacy Policy regarding the handling of user information in the mobile application "Guild Master Can't Sleep" (the "App").
+      </p>
+
+      <h3 class="clause-heading">1. Collection and External Transmission of Personal Information</h3>
+      <p>
+        Except when you contact us via inquiry email or our support form, we do not independently collect, externally transmit, or retain personally identifiable information—such as your name, address, phone number, or email address—through the App.
+      </p>
+      <p>
+        Any information you provide when contacting us is used solely to respond to your inquiry and provide support, and will not be disclosed to third parties except as required by law.
+      </p>
+      <p>
+        Save data, settings, and similar application data are stored locally on your device only and are not transmitted to our servers.
+      </p>
+
+      <h3 class="clause-heading">2. Advertising (Google AdMob)</h3>
+      <p>
+        The App may use Google AdMob (provided by Google LLC) as a third-party advertising service. Advertising providers may automatically collect and transmit information such as device information and your Advertising ID to deliver ads and display advertisements tailored to your interests.
+      </p>
+      <p>
+        For details on how Google collects and uses information and how to manage your ad settings, please review the Google Advertising Policy below:
+      </p>
+      <ul>
+        <li>
+          Google Advertising Policy:<br>
+          <a href="https://policies.google.com/technologies/ads?hl=en" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads?hl=en</a>
+        </li>
+      </ul>
+
+      <h3 class="clause-heading">3. In-App Purchases (Google Play Billing)</h3>
+      <p>
+        The App may use the Google Play in-app billing system (Google Play Billing, provided by Google LLC) for purchasing digital content and similar items. Payment processing is handled through systems provided by Google LLC, and we never directly collect or store payment details such as credit card numbers.
+      </p>
+      <p>
+        For information on how Google handles your data, please review the Google Privacy Policy below:
+      </p>
+      <ul>
+        <li>
+          Google Privacy Policy:<br>
+          <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=en</a>
+        </li>
+      </ul>
+
+      <h3 class="clause-heading">4. Google Play Games Services</h3>
+      <p>
+        The App may use Google Play Games Services (provided by Google LLC) to provide game integration features such as unlocking and synchronizing achievements. In connection with the use of these features, information such as your Player ID and achievement progress may be processed through systems provided by Google LLC.
+      </p>
+      <p>
+        For information on how Google handles your data, please review the Google Privacy Policy below:
+      </p>
+      <ul>
+        <li>
+          Google Privacy Policy:<br>
+          <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=en</a>
+        </li>
+      </ul>
+
+      <h3 class="clause-heading">5. Disclaimer</h3>
+      <p>
+        We do not warrant that the App will meet your specific purposes or possess the expected functions, accuracy, or usefulness. Except in cases of willful misconduct or gross negligence on our part, we shall not be liable for any damages incurred by users arising from the use of the App.
+      </p>
+
+      <h3 class="clause-heading">6. Changes to This Privacy Policy</h3>
+      <p>
+        We may review and revise the contents of this Privacy Policy as necessary without prior notice in accordance with legal amendments or functional updates to the App. The revised Privacy Policy shall take effect from the time it is posted on this page.
+      </p>
+
+      <h3 class="clause-heading">7. Contact Information</h3>
+      <p>
+        If you have any questions regarding this Privacy Policy or the App, please contact us using the details below:
+      </p>
+      <ul>
+        <li>Developer: Atelier Yofukashi</li>
+        <li>Email: <a href="mailto:atelier.yofukashi@gmail.com">atelier.yofukashi@gmail.com</a></li>
+        <li>Support &amp; Inquiry Form: <a href="/sleepless-guild/support/">https://atelier-yofukashi.vercel.app/sleepless-guild/support/</a></li>
+      </ul>
+
+      <div class="signature">
+        <div>
+          Effective Date: December 2, 2026<br>
+          Last Updated: December 17, 2026
+        </div>
+        <a class="signature-jump" href="#ja">&uarr; 日本語版へ / Back to Top</a>
       </div>
     </article>
   </div>
