@@ -96,14 +96,8 @@
     try {
       var h = (window.location.hostname || "").toLowerCase();
       var p = window.location.protocol || "";
-      return (
-        p === "file:" ||
-        h === "localhost" ||
-        h === "127.0.0.1" ||
-        h === "::1" ||
-        h === "[::1]" ||
-        h === "0.0.0.0"
-      );
+      // 本番ドメイン（atelier-yofukashi.vercel.app）以外はすべて非本番（ローカル・Vercelプレビュー等）として扱う
+      return p === "file:" || h !== "atelier-yofukashi.vercel.app";
     } catch (e) {
       return true;
     }
