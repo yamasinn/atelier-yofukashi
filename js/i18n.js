@@ -97,6 +97,10 @@
         ja: "15秒でゲームを見る",
         en: "Watch 15s Trailer"
       },
+      playWebDemo: {
+        ja: "Web体験版を遊ぶ（第1章まで）",
+        en: "Play Web Demo (Ch. 1)"
+      },
       checkDevInfo: {
         ja: "ゲームの詳細を見る",
         en: "View Game Details"
