@@ -16,7 +16,7 @@
 
     // GA4 設定（ga4MeasurementId が空文字の間はタグ読み込み・送信を行いません）
     analyticsEnabled: true,
-    ga4MeasurementId: "",
+    ga4MeasurementId: "G-BN0QCHVE0V",
     analyticsDebug: false,
     gameId: "guild_master_cant_sleep",
 
