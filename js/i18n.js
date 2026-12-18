@@ -104,6 +104,10 @@
       checkDevInfo: {
         ja: "ゲームの詳細を見る",
         en: "View Game Details"
+      },
+      analyticsSettings: {
+        ja: "計測設定",
+        en: "Analytics Settings"
       }
     },
 
@@ -613,7 +617,7 @@
     );
 
     if (isUserAction && typeof global.atelierTrack === "function") {
-      global.atelierTrack("language_switch", { to_lang: safeLang });
+      global.atelierTrack("language_switch", { ui_language: safeLang });
     }
   }
 

@@ -14,6 +14,12 @@
     // 公開後に確認済みURLを設定（空文字の間はストアリンクを表示しません）
     googlePlayUrl: "",
 
+    // GA4 設定（ga4MeasurementId が空文字の間はタグ読み込み・送信を行いません）
+    analyticsEnabled: true,
+    ga4MeasurementId: "",
+    analyticsDebug: false,
+    gameId: "guild_master_cant_sleep",
+
     // 実在する公式アカウントURLのみ設定（空文字の項目は自動的に非表示になります）
     socialLinks: {
       x: "https://x.com/AtelierYofukash",
@@ -81,25 +87,188 @@
     }
   }
 
+  var CONSENT_KEY = "atelier_ga4_consent";
+  var gtagLoaded = false;
+  var gtagConfigured = false;
+  var debugEvents = [];
+
+  function isLocalEnvironment() {
+    try {
+      var h = (window.location.hostname || "").toLowerCase();
+      var p = window.location.protocol || "";
+      return (
+        p === "file:" ||
+        h === "localhost" ||
+        h === "127.0.0.1" ||
+        h === "::1" ||
+        h === "[::1]" ||
+        h === "0.0.0.0"
+      );
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function getConsent() {
+    try {
+      var v = localStorage.getItem(CONSENT_KEY);
+      if (v === "granted" || v === "denied") return v;
+    } catch (e) {}
+    return null;
+  }
+
+  function canLoadGa4() {
+    if (!SITE_CONFIG.analyticsEnabled) return false;
+    var id = (SITE_CONFIG.ga4MeasurementId || "").trim();
+    if (!id) return false;
+    if (isLocalEnvironment()) return false;
+    return getConsent() === "granted";
+  }
+
+  function ensureGa4Loaded() {
+    if (!canLoadGa4()) return false;
+    var id = SITE_CONFIG.ga4MeasurementId.trim();
+    if (!gtagLoaded) {
+      gtagLoaded = true;
+      global.dataLayer = global.dataLayer || [];
+      if (typeof global.gtag !== "function") {
+        global.gtag = function () {
+          global.dataLayer.push(arguments);
+        };
+      }
+      global.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      script.onerror = function () {
+        // 広告ブロッカーや通信エラー時は静かに無視しサイト動作を止めない
+      };
+      document.head.appendChild(script);
+    }
+    if (!gtagConfigured) {
+      gtagConfigured = true;
+      global.gtag("config", id, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    }
+    return true;
+  }
+
+  function getPageType() {
+    var path = (window.location.pathname || "/").toLowerCase();
+    if (path.indexOf("/sleepless-guild/privacy") !== -1) return "privacy";
+    if (path.indexOf("/sleepless-guild/support") !== -1) return "support";
+    if (path.indexOf("/sleepless-guild/demo") !== -1) return "web_demo";
+    if (path.indexOf("/sleepless-guild") !== -1) return "game_lp";
+    return "studio_top";
+  }
+
+  function setConsent(granted) {
+    try {
+      localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
+    } catch (e) {}
+    if (granted) {
+      ensureGa4Loaded();
+    }
+    removeConsentBanner();
+    window.dispatchEvent(
+      new CustomEvent("atelier:consentchange", { detail: { consent: granted ? "granted" : "denied" } })
+    );
+  }
+
+  function removeConsentBanner() {
+    var existing = document.getElementById("atelier-consent-banner");
+    if (existing && existing.parentNode) {
+      existing.parentNode.removeChild(existing);
+    }
+  }
+
+  function renderConsentBanner(forceShow) {
+    if (!SITE_CONFIG.analyticsEnabled) return;
+    if (!forceShow && getConsent() !== null) return;
+    removeConsentBanner();
+
+    var lang = document.documentElement.lang === "en" ? "en" : "ja";
+    var banner = document.createElement("div");
+    banner.id = "atelier-consent-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-live", "polite");
+    banner.style.cssText =
+      "position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;" +
+      "background:#1b1512;color:#efe6d5;border:1px solid #7a6238;border-radius:10px;" +
+      "padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,0.55);font-size:13px;line-height:1.5;" +
+      "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;";
+
+    var msg = document.createElement("div");
+    msg.style.cssText = "flex:1 1 260px;";
+    msg.textContent =
+      lang === "en"
+        ? "We use Google Analytics 4 (without ad personalization) to improve our games and site. You can change this anytime."
+        : "品質向上のため Google Analytics 4（広告パーソナライズなし）による利用状況計測を行います。いつでも変更可能です。";
+
+    var actions = document.createElement("div");
+    actions.style.cssText = "display:flex;gap:8px;align-items:center;";
+
+    var denyBtn = document.createElement("button");
+    denyBtn.type = "button";
+    denyBtn.textContent = lang === "en" ? "Decline" : "拒否";
+    denyBtn.style.cssText =
+      "padding:6px 12px;border-radius:6px;border:1px solid #7a6238;background:transparent;color:#efe6d5;cursor:pointer;font-size:12px;";
+    denyBtn.addEventListener("click", function () {
+      setConsent(false);
+    });
+
+    var acceptBtn = document.createElement("button");
+    acceptBtn.type = "button";
+    acceptBtn.textContent = lang === "en" ? "Accept" : "同意する";
+    acceptBtn.style.cssText =
+      "padding:6px 14px;border-radius:6px;border:none;background:#d4af37;color:#161210;font-weight:700;cursor:pointer;font-size:12px;";
+    acceptBtn.addEventListener("click", function () {
+      setConsent(true);
+    });
+
+    actions.appendChild(denyBtn);
+    actions.appendChild(acceptBtn);
+    banner.appendChild(msg);
+    banner.appendChild(actions);
+    document.body.appendChild(banner);
+  }
+
   /**
-   * イベント計測（外部トラッキングを勝手に追加せず、既存の gtag / va 等があれば送信）
+   * イベント計測（同意済み・本番・測定ID設定時のみ GA4 へ送信）
    */
   function trackEvent(eventName, params) {
+    if (!SITE_CONFIG.analyticsEnabled) return;
+
+    var lang = document.documentElement.lang === "en" ? "en" : "ja";
     var payload = Object.assign(
       {
-        lang: document.documentElement.lang || "ja",
-        page: window.location.pathname
+        game_id: SITE_CONFIG.gameId || "guild_master_cant_sleep",
+        page_type: getPageType(),
+        ui_language: lang
       },
-      getUtm(),
       params || {}
     );
 
-    try {
-      if (typeof global.gtag === "function") {
-        global.gtag("event", eventName, payload);
+    if (SITE_CONFIG.analyticsDebug || isLocalEnvironment()) {
+      debugEvents.push({
+        name: eventName,
+        params: Object.assign({}, getUtm(), payload),
+        ts: new Date().toISOString()
+      });
+      if (debugEvents.length > 100) debugEvents.shift();
+      if (SITE_CONFIG.analyticsDebug && global.console && typeof global.console.debug === "function") {
+        global.console.debug("[GA4 Debug]", eventName, payload);
       }
-      if (typeof global.va === "function") {
-        global.va("event", { name: eventName, data: payload });
+    }
+
+    try {
+      if (canLoadGa4()) {
+        ensureGa4Loaded();
+        if (typeof global.gtag === "function") {
+          global.gtag("event", eventName, payload);
+        }
       }
       window.dispatchEvent(
         new CustomEvent("atelier:track", { detail: { name: eventName, params: payload } })
@@ -108,7 +277,28 @@
   }
 
   captureUtm();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      ensureGa4Loaded();
+      renderConsentBanner(false);
+    });
+  } else {
+    ensureGa4Loaded();
+    renderConsentBanner(false);
+  }
+
+  window.addEventListener("atelier:langchange", function () {
+    if (document.getElementById("atelier-consent-banner")) {
+      renderConsentBanner(true);
+    }
+  });
 
   global.ATELIER_CONFIG = SITE_CONFIG;
   global.atelierTrack = trackEvent;
+  global.atelierGetAnalyticsConsent = getConsent;
+  global.atelierSetAnalyticsConsent = setConsent;
+  global.atelierOpenAnalyticsSettings = function () {
+    renderConsentBanner(true);
+  };
+  global.atelierAnalyticsDebugLog = debugEvents;
 })(window);

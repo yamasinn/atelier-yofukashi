@@ -108,7 +108,7 @@
           a.setAttribute("data-lang-only", item.langOnly);
         }
         a.addEventListener("click", function () {
-          track("social_link_click", { network: item.key });
+          track("social_link_click", { social_platform: item.key });
         });
         socialContainer.appendChild(a);
       });
@@ -164,6 +164,15 @@
           ctaText +
           "</a>" +
           "</div>";
+        var ctaBtn = card.querySelector("a.btn");
+        if (ctaBtn) {
+          ctaBtn.addEventListener("click", function () {
+            track("game_detail_click", {
+              cta_location: "studio_works",
+              target_game_id: work.id
+            });
+          });
+        }
         worksList.appendChild(card);
       });
     }
@@ -230,6 +239,7 @@
       btn.addEventListener("click", function () {
         var list = items.map(function (it) {
           return {
+            id: folder + "_" + it.file,
             src: "/assets/guild/" + lang + "/" + folder + "/" + it.file,
             caption: it[lang]
           };
@@ -294,9 +304,14 @@
 
     audio.addEventListener("ended", stopCurrentVoice);
     audio.addEventListener("error", stopCurrentVoice);
-    audio.play().catch(stopCurrentVoice);
-
-    track("voice_sample_play", { sample_index: idx, src: src });
+    var playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(function () {
+        track("voice_sample_play", { sample_index: idx });
+      }).catch(stopCurrentVoice);
+    } else {
+      track("voice_sample_play", { sample_index: idx });
+    }
   }
 
   function initReceptionistInteractions() {
@@ -346,7 +361,7 @@
       updateSprites();
     }
 
-    function setOutfit(outfit) {
+    function setOutfit(outfit, isUserAction) {
       currentOutfit = outfit || "default";
       outfitBtns.forEach(function (b) {
         var active = b.getAttribute("data-outfit") === currentOutfit;
@@ -357,6 +372,9 @@
         outfitPackBadge.classList.toggle("is-hidden", currentOutfit === "default");
       }
       updateSprites();
+      if (isUserAction) {
+        track("costume_preview", { costume_id: currentOutfit });
+      }
     }
 
     exprBtns.forEach(function (btn) {
@@ -367,7 +385,7 @@
 
     outfitBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setOutfit(btn.getAttribute("data-outfit"));
+        setOutfit(btn.getAttribute("data-outfit"), true);
       });
     });
 
@@ -420,9 +438,9 @@
     lightboxIndex = index || 0;
     updateLightboxView();
     lb.classList.add("open");
+    var item = lightboxItems[lightboxIndex];
     track("screenshot_view", {
-      index: lightboxIndex,
-      caption: lightboxItems[lightboxIndex].caption
+      screenshot_id: item.id || ("shot_" + lightboxIndex)
     });
   }
 
@@ -456,6 +474,10 @@
         if (!lightboxItems.length) return;
         lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
         updateLightboxView();
+        var item = lightboxItems[lightboxIndex];
+        track("screenshot_view", {
+          screenshot_id: item.id || ("shot_" + lightboxIndex)
+        });
       });
     }
     if (btnNext) {
@@ -463,6 +485,10 @@
         if (!lightboxItems.length) return;
         lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
         updateLightboxView();
+        var item = lightboxItems[lightboxIndex];
+        track("screenshot_view", {
+          screenshot_id: item.id || ("shot_" + lightboxIndex)
+        });
       });
     }
     if (lb) {
@@ -481,8 +507,9 @@
     document.querySelectorAll("[data-theme-btn]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var src = btn.getAttribute("data-full");
+        var rel = btn.getAttribute("data-theme-btn") || "theme";
         var caption = btn.getAttribute("data-caption") || "";
-        if (src) openLightbox([{ src: src, caption: caption }], 0);
+        if (src) openLightbox([{ id: rel, src: src, caption: caption }], 0);
       });
     });
   }
@@ -490,10 +517,12 @@
   function initPvControls() {
     var pvTabs = document.querySelectorAll("[data-pv-tab]");
     var video = document.getElementById("pv-video");
+    var startedForCurrentSource = false;
 
     pvTabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         currentPvKey = tab.getAttribute("data-pv-tab") || "main";
+        startedForCurrentSource = false;
         pvTabs.forEach(function (t) {
           var active = t === tab;
           t.classList.toggle("is-active", active);
@@ -510,11 +539,14 @@
     });
 
     if (video) {
-      video.addEventListener("play", function () {
-        track("trailer_play", { pv: currentPvKey });
+      // 再生ボタン押下ではなく、実際に動画再生が開始されたことを確認して1回計測
+      video.addEventListener("playing", function () {
+        if (startedForCurrentSource) return;
+        startedForCurrentSource = true;
+        track("trailer_start", { trailer_type: currentPvKey });
       });
       video.addEventListener("ended", function () {
-        track("trailer_complete", { pv: currentPvKey });
+        track("trailer_complete", { trailer_type: currentPvKey });
       });
     }
   }
@@ -538,7 +570,43 @@
   function initGooglePlayTracking() {
     document.querySelectorAll("[data-google-play-link]").forEach(function (a) {
       a.addEventListener("click", function () {
-        track("google_play_click", { location: a.getAttribute("data-cta-loc") || "unknown" });
+        var rawLoc = a.getAttribute("data-cta-loc") || "unknown";
+        var loc = rawLoc === "mobile_sticky" ? "sticky" : (rawLoc === "download_panel" ? "footer" : rawLoc);
+        track("google_play_click", { cta_location: loc });
+      });
+    });
+  }
+
+  function resolveCtaLocation(el) {
+    var explicit = el.getAttribute("data-cta-loc");
+    if (explicit) return explicit;
+    if (el.closest(".hero")) return "hero";
+    if (el.closest("#pv, .pv-section")) return "trailer";
+    if (el.closest("footer, .download-panel, #download")) return "footer";
+    if (el.closest(".mobile-sticky-cta")) return "sticky";
+    return "game_detail";
+  }
+
+  function initDemoAndDetailTracking() {
+    document.querySelectorAll('a[href*="/sleepless-guild/demo"]').forEach(function (a) {
+      a.addEventListener("click", function () {
+        track("demo_click", { cta_location: resolveCtaLocation(a) });
+      });
+    });
+
+    document.querySelectorAll('a[href="/sleepless-guild/"], a[href="/en/sleepless-guild/"]').forEach(function (a) {
+      if (a.closest("footer")) return;
+      a.addEventListener("click", function () {
+        track("game_detail_click", { cta_location: resolveCtaLocation(a) });
+      });
+    });
+
+    document.querySelectorAll("[data-analytics-settings]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (typeof global.atelierOpenAnalyticsSettings === "function") {
+          global.atelierOpenAnalyticsSettings();
+        }
       });
     });
   }
@@ -551,6 +619,7 @@
     initReceptionistInteractions();
     initLightbox();
     initGooglePlayTracking();
+    initDemoAndDetailTracking();
     updateLocalizedAssets(lang);
 
     window.addEventListener("atelier:langchange", function (e) {
