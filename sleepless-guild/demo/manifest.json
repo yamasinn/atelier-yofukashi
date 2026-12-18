@@ -1,11 +1,11 @@
 {
-    "name": "guild_master_cant_sleep",
-    "short_name": "guild_master_cant_sleep",
+    "name": "Guild Master Can't Sleep - Web Demo",
+    "short_name": "Guild Master",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#262B38",
     "theme_color": "#D4AF37",
-    "description": "A new Flutter project.",
+    "description": "Run your own adventurers’ guild through the end of Chapter 1 in the web demo of Guild Master Can't Sleep.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
