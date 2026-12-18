@@ -1,13 +1,13 @@
 /**
- * Atelier Yofukashi - Lightweight Client-Side i18n (ja / en)
+ * Atelier Yofukashi — Bilingual Dictionary & Language Switcher (ja / en)
  *
- * 翻訳文言を微調整したい場合は、このファイル内の `TRANSLATIONS` オブジェクトを編集してください。
+ * 翻訳文言を微調整したい場合は、このファイル内の `TRANSLATIONS` を編集してください。
  * Priority:
  *   1. URL query param (?lang=en or ?lang=ja)
  *   2. localStorage saved preference ("atelier_yofukashi_lang")
  *   3. Browser language (navigator.language starting with "ja" -> "ja", otherwise "en")
  */
-(function () {
+(function (global) {
   "use strict";
 
   var STORAGE_KEY = "atelier_yofukashi_lang";
@@ -16,27 +16,39 @@
     meta: {
       home: {
         title: {
-          ja: "Atelier Yofukashi | Indie Game Studio",
-          en: "Atelier Yofukashi | Indie Game Studio"
+          ja: "Atelier Yofukashi｜ギルドマスターは眠れない｜ガチャなしのギルド経営RPG",
+          en: "Atelier Yofukashi | Guild Master Can't Sleep — Guild Management RPG"
         },
         description: {
-          ja: "夜更かししたくなる、じっくり遊べるシミュレーションとRPGを。個人開発インディーゲームスタジオ「Atelier Yofukashi」および『ギルドマスターは眠れない』公式サイト。",
-          en: "Atelier Yofukashi is a solo indie game studio crafting deep, cozy strategy RPGs and simulations. Official site for Guild Master Can't Sleep."
+          ja: "「冒険者は、指示を聞かない。受付嬢は、今日も眠い。」基本プレイ無料・有料ガチャなしのシングルプレイギルド経営シミュレーションRPG『ギルドマスターは眠れない』およびAtelier Yofukashi公式サイト。",
+          en: "Your adventurers ignore orders. Your receptionist needs a nap. Recruit adventurers, craft gear, and rebuild a guild on the brink of bankruptcy in Guild Master Can't Sleep by Atelier Yofukashi."
+        },
+        ogImage: {
+          ja: "https://atelier-yofukashi.vercel.app/assets/guild/ogp-ja.jpg",
+          en: "https://atelier-yofukashi.vercel.app/assets/guild/ogp-en.jpg"
         }
       },
       sleeplessGuild: {
         title: {
-          ja: "ギルドマスターは眠れない | Atelier Yofukashi",
-          en: "Guild Master Can't Sleep | Atelier Yofukashi"
+          ja: "ギルドマスターは眠れない｜ガチャなしのギルド経営RPG｜Atelier Yofukashi",
+          en: "Guild Master Can't Sleep | Guild Management RPG | Atelier Yofukashi"
         },
         description: {
-          ja: "日次進行型ギルド経営シミュレーションRPG『ギルドマスターは眠れない』公式サイト。編成・自律出撃・スキルひらめき・技術研究・5大派閥・3ルートエンディング搭載。",
-          en: "Official site for Guild Master Can't Sleep, a day-by-day guild management sim RPG featuring strike teams, autonomous expeditions, skill sparks, tech trees, 5 factions, and 3 endings."
+          ja: "冒険者を雇い、装備を作り、破産寸前のギルドを立て直そう。基本プレイ無料・有料ガチャなし・シングルプレイのギルド経営シミュレーションRPG『ギルドマスターは眠れない』公式サイト。",
+          en: "Recruit adventurers, craft gear, and rebuild a guild on the brink of bankruptcy. Free to play, no paid gacha, single-player Guild Management RPG for Android."
+        },
+        ogImage: {
+          ja: "https://atelier-yofukashi.vercel.app/assets/guild/ogp-ja.jpg",
+          en: "https://atelier-yofukashi.vercel.app/assets/guild/ogp-en.jpg"
         }
       }
     },
 
     common: {
+      gameTitle: {
+        ja: "ギルドマスターは眠れない",
+        en: "Guild Master Can't Sleep"
+      },
       privacyPolicy: {
         ja: "プライバシーポリシー",
         en: "Privacy Policy"
@@ -44,6 +56,10 @@
       privacyHref: {
         ja: "/sleepless-guild/privacy/",
         en: "/sleepless-guild/privacy/#en"
+      },
+      supportPage: {
+        ja: "サポート・不具合報告",
+        en: "Support & Bug Reports"
       },
       contact: {
         ja: "お問い合わせ",
@@ -53,443 +69,401 @@
         ja: "閉じる",
         en: "Close"
       },
-      gameTitle: {
-        ja: "ギルドマスターは眠れない",
-        en: "Guild Master Can't Sleep"
+      prev: {
+        ja: "前へ",
+        en: "Prev"
       },
-      gameIconAlt: {
-        ja: "ギルドマスターは眠れない アプリアイコン",
-        en: "Guild Master Can't Sleep app icon"
+      next: {
+        ja: "次へ",
+        en: "Next"
+      },
+      backToTop: {
+        ja: "トップへ",
+        en: "Top"
+      },
+      backToStudio: {
+        ja: "Atelier Yofukashi トップ",
+        en: "Atelier Yofukashi Home"
+      },
+      releaseSoonTag: {
+        ja: "Google Play 配信予定",
+        en: "Coming Soon on Google Play"
+      },
+      downloadGooglePlay: {
+        ja: "Google Playで無料ダウンロード",
+        en: "Free on Google Play"
+      },
+      watchPv15s: {
+        ja: "15秒でゲームを見る",
+        en: "Watch 15s Trailer"
+      },
+      checkDevInfo: {
+        ja: "開発情報をチェック",
+        en: "Development Info"
+      }
+    },
+
+    nav: {
+      aria: {
+        ja: "メインナビゲーション",
+        en: "Main navigation"
+      },
+      pv: {
+        ja: "15秒PV",
+        en: "15s Trailer"
+      },
+      themes: {
+        ja: "ゲーム体験",
+        en: "Gameplay"
+      },
+      receptionist: {
+        ja: "受付嬢",
+        en: "Receptionist"
+      },
+      gallery: {
+        ja: "画面紹介",
+        en: "Screenshots"
+      },
+      policy: {
+        ja: "課金方針",
+        en: "Fair Play"
+      },
+      studio: {
+        ja: "スタジオ",
+        en: "Studio"
+      }
+    },
+
+    hero: {
+      kicker: {
+        ja: "ギルド経営シミュレーションRPG",
+        en: "Guild Management RPG"
+      },
+      catchMain: {
+        ja: "冒険者は、指示を聞かない。",
+        en: "Your adventurers ignore orders."
+      },
+      catchSub: {
+        ja: "受付嬢は、今日も眠い。",
+        en: "Your receptionist needs a nap."
+      },
+      desc: {
+        ja: "冒険者を雇い、装備を作り、ギルドを経営する。ときには勝手に出撃する冒険者たちに振り回されながら、破産寸前のギルドを立て直そう。",
+        en: "Recruit adventurers, craft gear, and rebuild a guild on the brink of bankruptcy. Just don't expect everyone to follow your orders."
+      },
+      badgeFree: {
+        ja: "基本プレイ無料",
+        en: "Free to Play"
+      },
+      badgeNoGacha: {
+        ja: "有料ガチャなし",
+        en: "No Paid Gacha"
+      },
+      badgeSolo: {
+        ja: "シングルプレイ",
+        en: "Single Player"
+      },
+      badgeAndroid: {
+        ja: "Android",
+        en: "Android"
+      },
+      logoAlt: {
+        ja: "ギルドマスターは眠れない タイトルロゴ",
+        en: "Guild Master Can't Sleep title logo"
       },
       receptionistAlt: {
         ja: "ギルドの受付嬢",
         en: "Guild Receptionist"
-      },
-      ss1Caption: {
-        ja: "ランタンが灯るタイトル画面",
-        en: "Lantern-lit Title Screen"
-      },
-      ss1Label: {
-        ja: "タイトル画面",
-        en: "Title Screen"
-      },
-      ss1Alt: {
-        ja: "タイトル画面のスクリーンショット",
-        en: "Title screen screenshot"
-      },
-      ss2Caption: {
-        ja: "拠点ホーム：経営サマリーと日報",
-        en: "Guild HQ: Daily Summary & Report"
-      },
-      ss2Label: {
-        ja: "拠点ホーム",
-        en: "Guild HQ"
-      },
-      ss2Alt: {
-        ja: "拠点ホーム画面のスクリーンショット",
-        en: "Guild HQ screenshot"
-      },
-      ss3Caption: {
-        ja: "派遣タブ：ワールドマップ＆パーティ編成",
-        en: "Dispatch: World Map & Party Setup"
-      },
-      ss3Alt: {
-        ja: "派遣・ワールドマップ画面のスクリーンショット",
-        en: "World map dispatch screenshot"
-      },
-      ss4Caption: {
-        ja: "クラン：育成・装備・系統共鳴",
-        en: "Roster: Growth, Gear & Synergies"
-      },
-      ss4Label: {
-        ja: "メンバー育成",
-        en: "Roster & Builds"
-      },
-      ss4Alt: {
-        ja: "クラン・メンバー詳細画面のスクリーンショット",
-        en: "Roster and character detail screenshot"
-      },
-      ss5Caption: {
-        ja: "工房・研究：装備クラフトと技術ツリー",
-        en: "Workshop & Lab: Crafting & Tech Tree"
-      },
-      ss5Alt: {
-        ja: "工房・クラフト画面のスクリーンショット",
-        en: "Workshop and crafting screenshot"
       }
     },
 
-    home: {
-      navAria: {
-        ja: "メインナビゲーション",
-        en: "Main navigation"
+    appeal: {
+      a1Label: { ja: "NO PAID GACHA", en: "NO PAID GACHA" },
+      a1Title: {
+        ja: "ガチャではなく、采配と厳選で強くなる",
+        en: "Strategy & Loot Over Gacha"
       },
-      navGame: {
-        ja: "作品紹介",
-        en: "Featured Game"
+      a1Desc: {
+        ja: "仲間との出会いも伝説の装備も、すべてゲーム内の探索と工房クラフトから手に入ります。",
+        en: "Every recruit and legendary weapon is earned in-game through expeditions and workshop crafting."
       },
-      navFeatures: {
-        ja: "特徴",
-        en: "Features"
+      a2Label: { ja: "AUTONOMOUS GUILD", en: "AUTONOMOUS GUILD" },
+      a2Title: {
+        ja: "命令を待たない、生きた冒険者たち",
+        en: "Adventurers With Minds of Their Own"
       },
-      navGallery: {
-        ja: "画面紹介",
-        en: "Screenshots"
+      a2Desc: {
+        ja: "慎重派も好戦派も思い通りに動かないからこそ面白い。性格を見極めた編成が鍵を握ります。",
+        en: "Cautious scouts and reckless brawlers act on their traits—even launching rogue dispatches."
       },
-      navSupport: {
-        ja: "サポート",
-        en: "Support"
+      a3Label: { ja: "SOLO & OFFLINE-STYLE", en: "SOLO & AT YOUR PACE" },
+      a3Title: {
+        ja: "時計を忘れて、1日ずつじっくり遊べる",
+        en: "Play Day by Day at Your Own Pace"
       },
-      logoAlt: {
-        ja: "Atelier Yofukashi ロゴ",
-        en: "Atelier Yofukashi logo"
+      a3Desc: {
+        ja: "スタミナ制限や他プレイヤーとの競争はなし。深夜のランプの下で、自分のペースで進められます。",
+        en: "No energy timers or PvP pressure. Plan each day's dispatches, crafts, and research at your own rhythm."
+      }
+    },
+
+    pv: {
+      kicker: { ja: "15-SECOND TRAILER", en: "15-SECOND TRAILER" },
+      title: {
+        ja: "15秒でわかる『ギルドマスターは眠れない』",
+        en: "See the Guild in 15 Seconds"
       },
-      heroCatch: {
-        ja: "夜更かししたくなる、じっくり遊べるシミュレーションとRPGを。",
-        en: "Deep, slow-burn sims & RPGs worth staying up late for."
+      tabMain: {
+        ja: "メインPV（ローランド編）",
+        en: "Main PV (Roland)"
       },
-      heroLead: {
-        ja: "時計を忘れて、もう一日だけ。<br>ランプの灯りの下で、自分だけの戦略と物語を少しずつ育てていく個人開発インディーゲームスタジオです。",
-        en: "Forget the clock—just one more day.<br>A solo indie studio crafting thoughtful strategy and character-driven stories to savor under warm lamplight."
+      tabAlt: {
+        ja: "別バージョン（労災編）",
+        en: "Alt PV (Hazard Pay)"
       },
-      heroCtaGame: {
-        ja: "『ギルドマスターは眠れない』特設ページへ",
-        en: "Explore Guild Master Can't Sleep"
+      copyTitle: {
+        ja: "命令無視も、赤字も、全部ギルドマスターの仕事。",
+        en: "Rogue dispatches, tight budgets, and late-night decisions."
       },
-      heroCtaSupport: {
-        ja: "お問い合わせ・ポリシー",
-        en: "Contact & Policy"
+      copyBody: {
+        ja: "遠征の采配、勝手に出撃してしまう仲間、工房での装備厳選、そして翌朝届くギルド新聞。1日ごとにドラマが積み上がる手触りを、15秒の映像でご覧ください。",
+        en: "Lead expeditions, deal with unruly recruits, forge rare gear, and read the morning guild paper—get a 15-second taste of the daily loop."
       },
-      platformNote: {
-        ja: "Android / Web 対応予定",
-        en: "Coming to Android & Web"
+      note: {
+        ja: "※ タップで再生・音声ONにできます（自動再生なし）",
+        en: "* Tap to play with sound (no autoplay)."
+      }
+    },
+
+    themes: {
+      kicker: { ja: "GAMEPLAY EXPERIENCE", en: "GAMEPLAY EXPERIENCE" },
+      title: {
+        ja: "眠れない夜に味わう、6つのギルド体験",
+        en: "Six Ways Your Nights Slip Away"
       },
-      badge1: {
-        ja: "ギルド経営シミュレーションRPG",
-        en: "Guild Management Sim RPG"
+      lead: {
+        ja: "数値やシステムを覚える前に、まずはギルドで起きる「ひと晩の出来事」をご紹介します。",
+        en: "Here is what actually happens inside your guild each night—no spreadsheets required."
       },
-      badge2: {
-        ja: "日次進行・ソロじっくりプレイ",
-        en: "Day-by-Day • Solo Play"
+      t1Title: {
+        ja: "01 冒険者は、思い通りに動かない。",
+        en: "01 Adventurers Don't Always Listen."
       },
-      badge3: {
-        ja: "3ルートED＋エンドレス対応",
-        en: "3 Endings + Endless Mode"
+      t1Desc: {
+        ja: "慎重な冒険者もいれば、好戦的な冒険者もいる。命令を待たずに出撃してしまう者も。誰を雇い、誰に何を任せるか。それがギルドマスターの仕事です。",
+        en: "Some scouts play it safe, while hotheads charge ahead without waiting for your orders. Hiring the right mix—and knowing who to trust—is half the job."
       },
-      gameQuote: {
-        ja: "夜更けのギルド執務室。ランプの光に照らされた机には、今日も新たな依頼書と冒険者たちの報告書が積み上がる。<br>あなたは新米ギルドマスターとなり、個性も性格もバラバラな仲間たちを導き、街に迫る危機と栄光の物語を紡いでいく――。",
-        en: "Late-night candlelight in the guild office. Fresh quests and expedition logs pile up on your desk.<br>Step into the boots of a rookie Guild Master, rally a quirky roster of adventurers, and steer your guild through looming crises toward glory."
+      t2Title: {
+        ja: "02 伝説の装備は、自分で作る。",
+        en: "02 Forge Your Own Legendaries."
       },
-      gameDesc: {
-        ja: "特命部隊の編成・派遣から、拠点の工房クラフト、技術研究、5大派閥との折衝、そして性格の異なる冒険者たちのケアまで。「次の日へ進む」たびにドラマと成長が積み重なる、クラシカルで温かみのある経営×育成RPGです。",
-        en: "From assembling elite strike teams and running your workshop to researching guild tech, balancing five rival factions, and caring for eccentric adventurers—every \"Next Day\" brings new drama, steady growth, and classic tactical warmth."
+      t2Desc: {
+        ja: "遠征で素材を集め、工房で装備を作成。同じ武器でも品質や追加効果によって性能が変化。理想の一本を求めて、もう一度遠征へ。",
+        en: "Gather loot on expeditions and craft gear in your workshop. Even identical blades roll different qualities and bonus effects—giving you one more reason to send a squad back out."
       },
-      gameCtaDetail: {
-        ja: "特設ページ・スクリーンショットを見る",
-        en: "View Game Details & Screenshots"
+      t3Title: {
+        ja: "03 赤字も、人間関係も、経営のうち。",
+        en: "03 Budgets & Morale Matter."
       },
-      featuresTitle: {
-        ja: "眠れなくなる4つの魅力",
-        en: "4 Reasons You'll Lose Track of Time"
+      t3Desc: {
+        ja: "冒険者を増やせば維持費が増える。宿舎が足りなければ、不満も溜まる。強い冒険者を集めるだけでは、ギルドは生き残れません。",
+        en: "More recruits mean higher daily upkeep. Crowded quarters breed frustration. Recruiting strong fighters alone won't keep your guild out of bankruptcy."
       },
-      featuresLead: {
-        ja: "忙しい操作やアクションは不要。1日ごとの采配をじっくり組み立てて、自分のペースでギルドを育て上げましょう。",
-        en: "No twitch reflexes required. Plan each day at your own pace and watch your guild thrive."
+      t4Title: {
+        ja: "04 この冒険者を、どう育てるか。",
+        en: "04 Shape Every Adventurer's Build."
       },
-      f1Title: {
-        ja: "特命派遣 × 自律出撃のハイブリッド運営",
-        en: "Manual Strike Teams × Autonomous Guildmates"
+      t4Desc: {
+        ja: "個性も、得意な仕事も、成長の仕方も異なる仲間たち。編成、装備、転職、スキルの組み合わせから、自分だけの戦術を見つけよう。",
+        en: "Every recruit brings distinct traits, strengths, and growth paths. Mix formations, gear, class promotions, and sparked skills to build your own winning tactics."
       },
-      f1Desc: {
-        ja: "ここぞという依頼や強敵エリアには「特命部隊」を編成して直接指揮。待機メンバーも受付嬢の方針や性格に応じて自律出撃や拠点業務をこなし、生きたギルドが動きます。",
-        en: "Hand-pick your Strike Team for tough bosses and key quests. Meanwhile, idle members automatically take on patrols, crafting, research, or guard duty based on your Receptionist's policy and their own personalities."
+      t5Title: {
+        ja: "05 4人で出発。帰還は3人。",
+        en: "05 Four Depart. Three Return."
       },
-      f2Title: {
-        ja: "裏オートバトルと「スキルひらめき」",
-        en: "Tactical Auto-Battles & Skill Sparks"
+      t5Desc: {
+        ja: "遠征の結果によっては、大切な仲間を失うことも。無事に帰還させるために、どこまで挑戦し、いつ撤退するのか。あなたの判断が、ギルドの歴史になります。",
+        en: "Push too far on a high-risk run and you might lose a trusted companion. Deciding how deep to press—and when to retreat—writes your guild's history."
       },
-      f2Desc: {
-        ja: "遠征先での戦闘はターン制の裏オートバトルで進行し、詳細な戦況ログを確認可能。実戦や拠点作業の中でパッシブスキルをひらめき、性格との「系統共鳴」で唯一無二のエースへ育ちます。",
-        en: "Expeditions play out in turn-based auto-battles with full combat logs. Adventurers spark new passive skills through combat and daily chores, unlocking Trait Synergies that turn misfits into irreplaceable aces."
+      t5Note: {
+        ja: "※ 仲間のロスト（永久離脱）はハードコア設定や高リスク遠征などの選択時に発生する要素です。",
+        en: "* Permadeath / permanent loss applies in Hardcore mode and specific high-risk expedition choices, not forced on every casual run."
       },
-      f3Title: {
-        ja: "素材採取・工房クラフト・DAG技術研究",
-        en: "Gathering, Workshop Crafting & Tech Tree"
+      t6Title: {
+        ja: "06 世界を救う方法は、ひとつじゃない。",
+        en: "06 More Than One Way to Save the Realm."
       },
-      f3Desc: {
-        ja: "森・鉱山・海から持ち帰った素材で、条件付きOPが宿る武器や霊薬を製作。調査研究で貯めた知恵Ptを使い、ツリー型の「ギルドの知恵袋」を解き明かすほど経営も戦闘も有利になります。",
-        en: "Forge weapons and brew elixirs with conditional affixes from forest, mine, and coastal loot. Spend Research Points on the branching Guild Wisdom tree to boost exploration, combat, and economy."
+      t6Desc: {
+        ja: "武力、商業、叡智。5つの派閥との関係を築きながら、ギルドの未来を切り開こう。",
+        en: "Might, commerce, or wisdom—build ties with five rival factions and carve out your guild's own ending."
       },
-      f4Title: {
-        ja: "5大派閥・大型クライシス・3ルートED",
-        en: "5 Factions, Major Crises & 3 Endings"
+      t1Alt: { ja: "ワールドマップと特命派遣の画面", en: "World map and expedition dispatch screen" },
+      t2Alt: { ja: "工房でのユニーク装備獲得画面", en: "Unique gear drop and workshop screen" },
+      t3Alt: { ja: "ギルド経営サマリーと拠点ホーム画面", en: "Guild HQ overview and daily upkeep screen" },
+      t4Alt: { ja: "冒険者の育成・転職・装備編成画面", en: "Adventurer build and gear screen" },
+      t5Alt: { ja: "ハードコアモードの遠征結果画面", en: "Hardcore expedition result screen" },
+      t6Alt: { ja: "5大派閥と3ルートのクライシス画面", en: "Five factions and three crisis routes screen" }
+    },
+
+    receptionist: {
+      kicker: { ja: "CHARACTER SPOTLIGHT", en: "CHARACTER SPOTLIGHT" },
+      title: {
+        ja: "「あなたより先に、眠るかもしれません。」",
+        en: "\"I might fall asleep before you do.\""
       },
-      f4Desc: {
-        ja: "守備隊や商業ギルドなど5つの派閥との関係と街の治安を管理しながら、全3章の「大型クライシス」に挑め。戦闘・商業・叡智の3ルートエンディングと、クリア後のエンドレスやり込みにも対応。",
-        en: "Juggle city security and your standing with 5 rival factions across a 3-chapter Major Crisis. Reach Combat, Commerce, or Wisdom endings—then keep building in Endless Mode."
+      lead: {
+        ja: "冒険者の手配から経営状況の報告まで、ギルドを支える頼れる受付嬢。仕事はできる。でも、ちょっと眠い。",
+        en: "From sorting quest boards to delivering your daily financial report, she keeps the whole guild running. Capable, dependable—and always a little sleepy."
       },
-      galleryTitle: {
-        ja: "ギルドの雰囲気と画面紹介",
-        en: "Inside the Guild & Screenshots"
+      exprNormal: { ja: "通常", en: "Default" },
+      exprSmile: { ja: "笑顔", en: "Smile" },
+      exprOh: { ja: "驚き", en: "Surprised" },
+      exprPout: { ja: "むくれ", en: "Pout" },
+      portraitAlt: { ja: "受付嬢の立ち絵", en: "Guild Receptionist portrait" },
+      dotTitle: { ja: "ドット絵もいます", en: "Pixel Art Sprite" },
+      dotHint: {
+        ja: "タップすると目を覚まします",
+        en: "Tap to wake her up!"
       },
-      navigatorSpeaker: {
-        ja: "ギルドの案内役・受付嬢",
-        en: "Your Guide — Guild Receptionist"
+      dotAwake: {
+        ja: "「はっ！お、起きてます！」",
+        en: "\"Ah! I'm awake!\""
       },
-      navigatorLine: {
-        ja: "「マスター、今日もお疲れさまです！ 依頼の仕分けも、冒険者さんたちの機嫌取りも、私にお任せください。さあ、明日はどのエリアへ送り出しましょうか？」",
-        en: "\"Welcome back, Master! Leave the quest sorting and keeping our adventurers in high spirits to me. Now, where shall we send them tomorrow?\""
+      voiceTitle: {
+        ja: "サンプルボイス",
+        en: "Voice Samples"
       },
-      ss3Label: {
-        ja: "ワールドマップ派遣",
-        en: "World Map"
+      voiceLangTag: {
+        ja: "日本語ボイス",
+        en: "Japanese Voice + EN Subtitles"
       },
-      ss5Label: {
-        ja: "工房・クラフト",
-        en: "Workshop & Craft"
+      outfitNote: {
+        ja: "※ 「お昼寝」「王都の正装」「休日の私服」などの限定衣装は、ゲーム内の特別支援パック特典として収録されています。",
+        en: "* Exclusive outfits such as Pajamas, Royal Gala Dress, and Day-Off Casual are included in the in-game Special Supporter Pack."
+      }
+    },
+
+    gallery: {
+      kicker: { ja: "SCREENSHOTS", en: "SCREENSHOTS" },
+      title: {
+        ja: "ゲーム画面＆ストア紹介ビジュアル",
+        en: "Screenshots & Store Showcase"
       },
-      shotHint: {
-        ja: "※ 各スクリーンショットをタップ／クリックすると拡大表示できます。",
-        en: "* Click or tap any screenshot to enlarge."
+      tabStore: {
+        ja: "紹介ビジュアル（ストア画像）",
+        en: "Store Showcase"
       },
-      supportTitle: {
-        ja: "スタジオ案内・お問い合わせ",
-        en: "Studio & Support"
+      tabGame: {
+        ja: "実際のゲーム画面",
+        en: "Actual In-Game Screens"
       },
-      aboutTitle: {
-        ja: "Atelier Yofukashi について",
-        en: "About Atelier Yofukashi"
+      hint: {
+        ja: "※ 横にスワイプ、またはタップ／クリックで拡大表示できます。",
+        en: "* Swipe horizontally or tap any image to view full size."
+      }
+    },
+
+    policy: {
+      kicker: { ja: "FAIR MONETIZATION", en: "FAIR MONETIZATION" },
+      title: {
+        ja: "「ガチャを回すより、ゲームを遊ぶほうが楽しい。」",
+        en: "Earn your legendary gear. No paid gacha required."
       },
-      aboutDesc: {
-        ja: "「夜更かししてでも少しずつ進めたくなるゲーム」をテーマに、手触りのよい数値設計と温かみのあるクラシカルなUIを大切にして個人開発を行っています。",
-        en: "Atelier Yofukashi is a solo indie studio dedicated to crafting \"just-one-more-day\" games—combining satisfying number-crunching with warm, classic UI."
+      lead: {
+        ja: "強い仲間との出会いも、伝説の装備を手に入れる喜びも、ゲームの中で味わってほしい。『ギルドマスターは眠れない』には、有料のキャラクターガチャや装備ガチャはありません。基本プレイは無料。ゲームを気に入っていただけた方に向けて、便利な機能や受付嬢の限定衣装・ボイスなどを収録した買い切りの支援パックをご用意しています。",
+        en: "The thrill of recruiting great allies and finding legendary gear belongs inside the game—not behind a slot machine. Guild Master Can't Sleep has zero paid character or equipment gacha. It is free to play, with optional one-time Supporter Packs for players who want extra convenience and exclusive receptionist outfits & voices."
+      },
+      p1Title: { ja: "有料ガチャなし", en: "No Paid Gacha" },
+      p1Desc: {
+        ja: "キャラガチャ・装備ガチャは一切ありません。探索とクラフトで自分の戦力を育てられます。",
+        en: "No paid character or gear gacha. Build your roster and arsenal purely through gameplay."
+      },
+      p2Title: { ja: "基本プレイ無料", en: "Free to Play" },
+      p2Desc: {
+        ja: "エンディングまで無料でプレイ可能。スタミナ課金や月額サブスクリプションもありません。",
+        en: "Play all the way to the endings for free—with no stamina paywalls or subscriptions."
+      },
+      p3Title: { ja: "任意のリワード広告", en: "Optional Rewarded Ads" },
+      p3Desc: {
+        ja: "広告視聴はプレイヤーの任意です。強制割り込みに頼らないテンポを大切にしています。",
+        en: "Rewarded ads are strictly optional, respecting your pace and immersion."
+      },
+      p4Title: { ja: "買い切り支援パック", en: "One-Time Supporter Packs" },
+      p4Desc: {
+        ja: "ゲームを気に入った方向けに、快適機能の解放や受付嬢の限定衣装・ボイスを収録した買い切りパックを用意しています。",
+        en: "One-time purchase packs unlock convenience perks plus exclusive receptionist outfits and voice lines."
+      },
+      priceNote: {
+        ja: "日本国内価格の目安：通常支援パック 480円 / 特別支援パック 1,200円 / 差額アップグレード 720円（海外ストアでは現地通貨の価格が適用されます）。",
+        en: "Supporter Pack pricing follows your local Google Play store currency (Japan domestic reference: Standard ¥480 / Special ¥1,200 / Upgrade ¥720)."
+      }
+    },
+
+    download: {
+      kicker: { ja: "PLAY ON ANDROID", en: "PLAY ON ANDROID" },
+      titleSoon: {
+        ja: "Google Play にて配信準備中",
+        en: "Coming Soon to Google Play"
+      },
+      titleReleased: {
+        ja: "今すぐギルドの灯りをともそう",
+        en: "Light the Guild Lantern Tonight"
+      },
+      descSoon: {
+        ja: "現在リリースに向けて最終調整を進めています。公開後はこのページから直接 Google Play へアクセスできるようになります。",
+        en: "We're putting the finishing touches on the release. Once live, you'll be able to jump straight to Google Play from here."
+      },
+      descReleased: {
+        ja: "基本プレイ無料・有料ガチャなし・シングルプレイ。今すぐダウンロードして、破産寸前のギルドを立て直しましょう。",
+        en: "Free to play, no paid gacha, single-player. Download now on Android and take over the guild."
+      }
+    },
+
+    studio: {
+      kicker: { ja: "ABOUT THE STUDIO", en: "ABOUT THE STUDIO" },
+      title: {
+        ja: "「時計を忘れて、もう一日だけ。」",
+        en: "\"Forget the clock—just one more day.\""
+      },
+      desc: {
+        ja: "子どもの頃、眠る時間を忘れてゲームに夢中になった夜。そんな時間を、もう一度。Atelier Yofukashiは、じっくり考え、試行錯誤し、自分だけの物語を作り上げるゲームを制作する、日本の個人開発インディーゲームスタジオです。",
+        en: "Remember staying up way past bedtime, completely absorbed in a game? Atelier Yofukashi is a solo Japanese indie studio crafting thoughtful, slow-burn strategy RPGs designed to bring back that feeling."
+      },
+      worksTitle: {
+        ja: "制作タイトル",
+        en: "Studio Titles"
+      },
+      workCta: {
+        ja: "作品ページを見る",
+        en: "View Game Page"
+      }
+    },
+
+    support: {
+      kicker: { ja: "SUPPORT & LINKS", en: "SUPPORT & LINKS" },
+      title: {
+        ja: "お問い合わせ・ポリシー・公式SNS",
+        en: "Support, Policies & Links"
       },
       contactTitle: {
         ja: "お問い合わせ・不具合報告",
         en: "Contact & Bug Reports"
       },
       contactDesc: {
-        ja: "アプリの不具合報告、ご意見・ご要望、その他のお問い合わせは以下のメールアドレスまでご連絡ください。",
-        en: "For bug reports, feedback, or general inquiries, feel free to reach out via email:"
+        ja: "ゲームの不具合報告、ご意見・ご要望は専用サポートフォームまたはメールにて受け付けています。",
+        en: "Send bug reports, feedback, or inquiries via our support form or email:"
       },
-      checkPrivacy: {
-        ja: "プライバシーポリシーを確認する",
-        en: "Read Privacy Policy"
+      openSupportForm: {
+        ja: "サポートフォームを開く",
+        en: "Open Support Form"
       },
-      footerTop: {
-        ja: "トップへ",
-        en: "Back to Top"
-      }
-    },
-
-    sleeplessGuild: {
-      navAria: {
-        ja: "ページ内ナビゲーション",
-        en: "Page navigation"
+      docsTitle: {
+        ja: "ポリシー・公式アカウント",
+        en: "Policies & Official Channels"
       },
-      navStory: {
-        ja: "世界観",
-        en: "Story"
-      },
-      navFeatures: {
-        ja: "システム",
-        en: "Systems"
-      },
-      navVisuals: {
-        ja: "画面・ドット絵",
-        en: "Visuals"
-      },
-      navStatus: {
-        ja: "開発状況",
-        en: "Status"
-      },
-      heroSub: {
-        ja: "ランプの灯りの下で、もう一日だけ。<br>個性豊かな冒険者たちの編成・自律出撃・育成・工房クラフト・派閥交渉を采配し、迫りくる危機と3つの結末に挑む、日次進行型ギルド経営シミュレーションRPG。",
-        en: "Just one more day under the lamplight.<br>A day-by-day guild management sim RPG where you assemble squads, guide autonomous expeditions, craft gear, and navigate faction politics across 3 endings."
-      },
-      badge1: {
-        ja: "日次進行シミュレーションRPG",
-        en: "Day-by-Day Sim RPG"
-      },
-      badge2: {
-        ja: "Android / ブラウザ対応予定",
-        en: "Coming to Android & Web"
-      },
-      badge3: {
-        ja: "ソロ専用・じっくりやり込み",
-        en: "Solo • Deep Progression"
-      },
-      playComingSoon: {
-        ja: "Google Play 公開準備中",
-        en: "Google Play — Coming Soon"
-      },
-      ctaVisuals: {
-        ja: "画面・アートを見る",
-        en: "Screenshots & Pixel Art"
-      },
-      storyTitle: {
-        ja: "眠れない夜のギルド執務室から",
-        en: "From a Sleepless Guild Office"
-      },
-      storyQuote: {
-        ja: "夜更けのカウンターに積まれた依頼書と、遠征から届いたばかりの報告書。<br>「マスター、明日はどの森へ送り出しましょうか？ ――もちろん、お夜食の用意もできていますよ！」",
-        en: "Quests stacked high on the midnight counter, and fresh expedition reports just off the road.<br>\"Master, which forest shall we send them to tomorrow? —And yes, I've already prepared a midnight snack!\""
-      },
-      storyDesc: {
-        ja: "あなたは新米ギルドマスターとなり、性格も得意分野も異なる冒険者たちを雇い入れます。危険な森や古代遺跡への派遣、装備の鍛造、街の5大派閥との関係調整を1日単位で積み重ね、やがて王都を揺るがす全3章の「大型クライシス」へ立ち向かうことになります。",
-        en: "As a rookie Guild Master, you'll recruit adventurers with distinct traits and specialties. Day by day, you'll dispatch expeditions into perilous woods and ancient ruins, forge gear, and manage relations with the city's 5 major factions—leading up to a 3-chapter Major Crisis that shakes the capital."
-      },
-      featuresTitle: {
-        ja: "じっくり夜更かししたくなる4つの軸",
-        en: "4 Pillars of Late-Night Strategy"
-      },
-      f1Title: {
-        ja: "特命部隊の指揮 × 受付嬢の自律出撃",
-        en: "Strike Team Command × Receptionist Autonomy"
-      },
-      f1Desc: {
-        ja: "重要な依頼や強敵エリアには「特命部隊」を手動編成して出撃。拠点に残ったメンバーも、受付嬢の3方針や各自の性格に応じて自律出撃・クラフト・調査研究・警備をこなします。",
-        en: "Manually assemble Strike Teams for crucial quests and dangerous bosses. Meanwhile, members left at HQ follow your Receptionist's 3 policies and their own traits to patrol, craft, research, or stand guard."
-      },
-      f2Title: {
-        ja: "性格・スキルひらめき・系統共鳴",
-        en: "Personalities, Skill Sparks & Trait Synergies"
-      },
-      f2Desc: {
-        ja: "遠征先ではターン制の裏オートバトルを展開。戦いや日々の作業の中でパッシブスキルを「ひらめき」、性格とスキルの組み合わせで発動する「系統共鳴」と上位職への転職でエースを育てます。",
-        en: "Expeditions resolve via turn-based auto-battles. Adventurers spark passive skills during combat and daily tasks—combine them with personalities to trigger Trait Synergies and promote heroes into advanced classes."
-      },
-      f3Title: {
-        ja: "素材採取・工房クラフト・DAG技術研究",
-        en: "Gathering, Workshop Crafting & Tech Tree"
-      },
-      f3Desc: {
-        ja: "9つの探索エリアで得た素材から、条件付きOPが宿る武器・防具・霊薬を製造。研究ポイントでツリー型「ギルドの知恵袋」を解放すると、探索効率から戦闘・経済までギルド全体が強化されます。",
-        en: "Turn loot from 9 exploration zones into weapons, armor, and elixirs with conditional affixes. Spend Research Points on the branching Guild Wisdom tree to upgrade exploration, combat, and economy."
-      },
-      f4Title: {
-        ja: "5大派閥とクライシス・3ルート＆エンドレス",
-        en: "5 Factions, Crises, 3 Endings & Endless"
-      },
-      f4Desc: {
-        ja: "守備隊・商業ギルド・黒帆商会など5派閥の友好度と街の治安を管理しながら、全3章の「大型クライシス」を攻略。戦闘・商業・叡智の3ルートエンディングに加え、クリア後のエンドレス継続にも対応しています。",
-        en: "Balance city security and reputation with 5 factions—from the City Guard to the Black Sail Syndicate—as you tackle the 3-chapter Major Crisis. Unlock Combat, Commerce, or Wisdom endings, then continue in Endless Mode."
-      },
-      visualsTitle: {
-        ja: "ゲーム画面・ドット絵アート展示",
-        en: "Screenshots & Pixel Art"
-      },
-      ss3Label: {
-        ja: "ワールドマップ",
-        en: "World Map"
-      },
-      ss5Label: {
-        ja: "工房クラフト",
-        en: "Workshop & Craft"
-      },
-      pixelTitle: {
-        ja: "拠点で動くドット絵キャラクターたち",
-        en: "Animated Pixel Art at Your Guild HQ"
-      },
-      pixelIdleAlt: {
-        ja: "受付嬢ドット絵 待機",
-        en: "Receptionist pixel sprite (Idle)"
-      },
-      pixelIdleLabel: {
-        ja: "受付嬢（めもめも）",
-        en: "Receptionist (Taking Notes)"
-      },
-      pixelIdleSub: {
-        ja: "日々の報告書を整理中",
-        en: "Sorting daily reports"
-      },
-      pixelSweepAlt: {
-        ja: "受付嬢ドット絵 お掃除",
-        en: "Receptionist pixel sprite (Sweeping)"
-      },
-      pixelSweepLabel: {
-        ja: "受付嬢（お掃除）",
-        en: "Receptionist (Sweeping)"
-      },
-      pixelSweepSub: {
-        ja: "カウンター周りを清掃",
-        en: "Tidying up the counter"
-      },
-      pixelSleepAlt: {
-        ja: "受付嬢ドット絵 居眠り",
-        en: "Receptionist pixel sprite (Dozing Off)"
-      },
-      pixelSleepLabel: {
-        ja: "受付嬢（うとうと）",
-        en: "Receptionist (Dozing Off)"
-      },
-      pixelSleepSub: {
-        ja: "夜更かししすぎて居眠り",
-        en: "Stayed up a bit too late"
-      },
-      pixelOwlAlt: {
-        ja: "フクロウ郵便屋さん ドット絵",
-        en: "Owl Postman pixel sprite"
-      },
-      pixelOwlLabel: {
-        ja: "フクロウ郵便屋さん",
-        en: "Owl Postman"
-      },
-      pixelOwlSub: {
-        ja: "お知らせや特典をお届け",
-        en: "Delivering news & rewards"
-      },
-      statusTitle: {
-        ja: "開発状況・各種リンク・お問い合わせ",
-        en: "Development Status, Links & Support"
-      },
-      infoTitle: {
-        ja: "作品情報・開発状況",
-        en: "Game Info & Status"
-      },
-      specTitleLabel: {
-        ja: "タイトル",
-        en: "Title"
-      },
-      specGenreLabel: {
-        ja: "ジャンル",
-        en: "Genre"
-      },
-      specGenreVal: {
-        ja: "ギルド経営シミュレーションRPG",
-        en: "Guild Management Sim RPG"
-      },
-      specPlatformLabel: {
-        ja: "対応予定",
-        en: "Platforms"
-      },
-      specPlatformVal: {
-        ja: "Android（Google Play） / Web",
-        en: "Android (Google Play) / Web"
-      },
-      specStateLabel: {
-        ja: "開発状況",
-        en: "Status"
-      },
-      specStateVal: {
-        ja: "リリース準備・事前登録展開中",
-        en: "In Development / Pre-release"
-      },
-      xComingSoon: {
-        ja: "公式 X（準備中）",
-        en: "Official X (Coming Soon)"
-      },
-      contactTitle: {
-        ja: "お問い合わせ・不具合報告",
-        en: "Contact & Bug Reports"
-      },
-      contactDesc: {
-        ja: "ご意見・ご要望・不具合のご報告、メディア掲載等に関するお問い合わせは、以下のメールアドレスまでご連絡ください。",
-        en: "For feedback, bug reports, or press inquiries, please reach out via email:"
-      },
-      backHome: {
-        ja: "Atelier Yofukashi トップへ戻る",
-        en: "Back to Atelier Yofukashi"
+      pressKit: {
+        ja: "プレスキット（メディア向け）",
+        en: "Press Kit"
       }
     }
   };
@@ -522,15 +496,10 @@
   }
 
   function detectInitialLang() {
-    // 1. URL query parameter (?lang=en or ?lang=ja)
     var q = getQueryLang();
     if (q) return q;
-
-    // 2. localStorage saved preference
     var saved = getSavedLang();
     if (saved) return saved;
-
-    // 3. Browser language (starts with "ja" -> "ja", otherwise "en")
     var navLang = (
       navigator.language ||
       (navigator.languages && navigator.languages[0]) ||
@@ -539,7 +508,7 @@
     return navLang.indexOf("ja") === 0 ? "ja" : "en";
   }
 
-  function applyTranslations(lang, persist) {
+  function applyTranslations(lang, persist, isUserAction) {
     var safeLang = lang === "en" ? "en" : "ja";
 
     document.documentElement.lang = safeLang;
@@ -549,8 +518,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, safeLang);
       } catch (e) {}
-
-      // Keep ?lang= in sync if the user arrived with an explicit query param
       try {
         var url = new URL(window.location.href);
         if (url.searchParams.has("lang")) {
@@ -560,7 +527,6 @@
       } catch (e) {}
     }
 
-    // Update <title> and meta descriptions
     var pageKey = document.body.getAttribute("data-i18n-page");
     if (pageKey && TRANSLATIONS.meta[pageKey]) {
       var meta = TRANSLATIONS.meta[pageKey];
@@ -568,16 +534,25 @@
         document.title = meta.title[safeLang];
         var ogTitle = document.querySelector('meta[property="og:title"]');
         if (ogTitle) ogTitle.setAttribute("content", meta.title[safeLang]);
+        var twTitle = document.querySelector('meta[name="twitter:title"]');
+        if (twTitle) twTitle.setAttribute("content", meta.title[safeLang]);
       }
       if (meta.description && meta.description[safeLang]) {
         var descEl = document.querySelector('meta[name="description"]');
         if (descEl) descEl.setAttribute("content", meta.description[safeLang]);
         var ogDesc = document.querySelector('meta[property="og:description"]');
         if (ogDesc) ogDesc.setAttribute("content", meta.description[safeLang]);
+        var twDesc = document.querySelector('meta[name="twitter:description"]');
+        if (twDesc) twDesc.setAttribute("content", meta.description[safeLang]);
+      }
+      if (meta.ogImage && meta.ogImage[safeLang]) {
+        var ogImg = document.querySelector('meta[property="og:image"]');
+        if (ogImg) ogImg.setAttribute("content", meta.ogImage[safeLang]);
+        var twImg = document.querySelector('meta[name="twitter:image"]');
+        if (twImg) twImg.setAttribute("content", meta.ogImage[safeLang]);
       }
     }
 
-    // Plain text nodes
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var entry = getByPath(el.getAttribute("data-i18n"));
       if (entry && entry[safeLang] !== undefined) {
@@ -585,7 +560,6 @@
       }
     });
 
-    // HTML nodes (for strings with <br>)
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       var entry = getByPath(el.getAttribute("data-i18n-html"));
       if (entry && entry[safeLang] !== undefined) {
@@ -593,10 +567,8 @@
       }
     });
 
-    // Attribute updates
     var attrMap = {
       "data-i18n-alt": "alt",
-      "data-i18n-caption": "data-caption",
       "data-i18n-aria-label": "aria-label",
       "data-i18n-href": "href"
     };
@@ -610,29 +582,40 @@
       });
     });
 
-    // Update toggle button states
     document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
       var isMatch = btn.getAttribute("data-lang-btn") === safeLang;
       btn.classList.toggle("is-active", isMatch);
       btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
     });
+
+    window.dispatchEvent(
+      new CustomEvent("atelier:langchange", { detail: { lang: safeLang } })
+    );
+
+    if (isUserAction && typeof global.atelierTrack === "function") {
+      global.atelierTrack("language_switch", { to_lang: safeLang });
+    }
   }
 
   function init() {
     var initialLang = detectInitialLang();
-    applyTranslations(initialLang, false);
+    applyTranslations(initialLang, false, false);
 
     document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var nextLang = btn.getAttribute("data-lang-btn");
-        applyTranslations(nextLang, true);
+        applyTranslations(nextLang, true, true);
       });
     });
   }
+
+  global.atelierGetLang = function () {
+    return document.documentElement.lang === "en" ? "en" : "ja";
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
     init();
   }
-})();
+})(window);

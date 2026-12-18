@@ -1,0 +1,22 @@
+[
+  {
+    "src": "voice/act_return_2.mp3",
+    "ja": "みなさん、おかえりなさい！無事で安心しましたよ。",
+    "en": "Welcome back, everyone! I’m so glad you’re safe."
+  },
+  {
+    "src": "voice/dot_sleep_01.mp3",
+    "ja": "すぅ……あと五分だけ……。",
+    "en": "Zzz… Just five more minutes…"
+  },
+  {
+    "src": "voice/dot_wake_01.mp3",
+    "ja": "はっ！い、いえ、起きてます！いつでもどうぞ！",
+    "en": "Ah! N-no, I’m awake! How can I help?"
+  },
+  {
+    "src": "voice/ev_rogue_dispatch.mp3",
+    "ja": "あの……メンバーの何人かが、勝手に出撃してしまったようです……。",
+    "en": "Um… it looks like some of our adventurers left without orders…"
+  }
+]
