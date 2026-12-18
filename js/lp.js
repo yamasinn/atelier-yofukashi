@@ -11,26 +11,26 @@
   "use strict";
 
   var STORE_ITEMS = [
-    { file: "01.webp", ja: "破産寸前ギルド再建", en: "Rebuild a Guild on the Brink" },
-    { file: "02.webp", ja: "命令を待たない冒険者", en: "Adventurers With Minds of Their Own" },
-    { file: "03.webp", ja: "工房クラフト＆厳選", en: "Workshop Crafting & Rare Loot" },
-    { file: "04.webp", ja: "赤字も人間関係も経営", en: "Budgets, Quarters & Morale" },
-    { file: "05.webp", ja: "スキルひらめきと育成", en: "Skill Sparks & Class Builds" },
-    { file: "06.webp", ja: "5大派閥と3ルート", en: "Five Factions & Three Endings" },
-    { file: "07.webp", ja: "遠征のリスクと撤退判断", en: "Know When to Retreat" },
-    { file: "08.webp", ja: "ガチャなしの買い切り安心設計", en: "No Paid Gacha — Play at Your Pace" }
+    { file: "01.webp", ja: "破産寸前のギルドを再建", en: "Rebuild a Guild on the Brink" },
+    { file: "02.webp", ja: "命令を待たない冒険者たち", en: "Adventurers Who Ignore Orders" },
+    { file: "03.webp", ja: "酒場で才能ある冒険者を発掘", en: "Scout Talented Recruits at the Tavern" },
+    { file: "04.webp", ja: "装備とスキルで自分だけの育成", en: "Custom Builds with Gear & Skills" },
+    { file: "05.webp", ja: "レア装備の獲得と分配", en: "Earn & Distribute Rare Gear" },
+    { file: "06.webp", ja: "技術研究と経営戦略", en: "Tech Research & Guild Strategy" },
+    { file: "07.webp", ja: "遠征のリスクと撤退判断", en: "Expedition Risk & Tactical Retreat" },
+    { file: "08.webp", ja: "仲間の物語を刻むギルド新聞", en: "Guild Newspaper Chronicling Their Tales" }
   ];
 
   var GAME_ITEMS = [
-    { file: "01_dispatch_world_map.webp", ja: "ワールドマップ・派遣編成", en: "World Map & Dispatch" },
-    { file: "02_home_guild_overview.webp", ja: "拠点ホーム・経営サマリー", en: "Guild HQ Overview" },
-    { file: "03_unique_loot_drop.webp", ja: "ユニーク装備ドロップ", en: "Unique Loot Drop" },
-    { file: "04_clan_member_build.webp", ja: "クラン・メンバー育成", en: "Roster & Member Builds" },
-    { file: "05_research_tech_tree.webp", ja: "研究ツリー（ギルドの知恵袋）", en: "Guild Wisdom Tech Tree" },
-    { file: "06_crisis_three_routes.webp", ja: "クライシス・3ルート分岐", en: "Crisis & Three Routes" },
-    { file: "07a_hardcore_result.webp", ja: "ハードコア遠征リザルト例", en: "Hardcore Expedition Result" },
-    { file: "07b_guild_newspaper.webp", ja: "翌朝のギルド新聞", en: "Morning Guild Newspaper" },
-    { file: "08_tavern_or_requests.webp", ja: "酒場・依頼ボード", en: "Tavern & Request Board" }
+    { file: "01_dispatch_world_map.webp", ja: "ワールドマップと特命派遣", en: "World Map & Strike Team Dispatch" },
+    { file: "02_home_guild_overview.webp", ja: "拠点ホーム・経営サマリー", en: "Guild HQ & Daily Financial Summary" },
+    { file: "03_unique_loot_drop.webp", ja: "レア装備の獲得と性能確認", en: "Rare Gear Drop & Affix Inspection" },
+    { file: "04_clan_member_build.webp", ja: "メンバー育成・装備・スキル編成", en: "Member Growth, Gear & Skill Builds" },
+    { file: "05_research_tech_tree.webp", ja: "ギルドの技術研究ツリー", en: "Guild Wisdom Tech Tree" },
+    { file: "06_crisis_three_routes.webp", ja: "5大派閥と3ルートのクライシス", en: "5 Factions & 3 Crisis Routes" },
+    { file: "07a_hardcore_result.webp", ja: "ハードコア遠征リザルト（撤退・ロスト例）", en: "Hardcore Expedition Result (Loss Example)" },
+    { file: "07b_guild_newspaper.webp", ja: "仲間の活躍を伝えるギルド新聞", en: "Guild Newspaper Reporting the Aftermath" },
+    { file: "08_tavern_or_requests.webp", ja: "酒場でのスカウト・依頼掲示板", en: "Tavern Recruiting & Quest Board" }
   ];
 
   var VOICES = [
@@ -137,7 +137,8 @@
         var genre = (work.genre && work.genre[lang]) || "";
         var status = (work.status && work.status[lang]) || "";
         var summary = (work.summary && work.summary[lang]) || "";
-        var ctaText = lang === "en" ? "View Game Page" : "作品ページを見る";
+        var ctaText = lang === "en" ? "View Game Details" : "ゲームの詳細を見る";
+        var targetUrl = (lang === "en" ? "/en" + work.url : work.url) + "#themes";
 
         card.innerHTML =
           '<img class="work-icon" src="' +
@@ -158,7 +159,7 @@
           summary +
           "</p>" +
           '<a class="btn btn-brass-outline btn-sm" href="' +
-          work.url +
+          targetUrl +
           '">' +
           ctaText +
           "</a>" +
@@ -302,23 +303,71 @@
     var portrait = document.getElementById("receptionist-portrait-img");
     var portraitBtn = document.getElementById("receptionist-portrait-btn");
     var exprBtns = document.querySelectorAll("[data-expr]");
+    var outfitBtns = document.querySelectorAll("[data-outfit]");
+    var outfitPackBadge = document.getElementById("outfit-pack-badge");
+    var dotImg = document.getElementById("dot-sprite-img");
+    var dotBtn = document.getElementById("dot-tap-btn");
+    var dotCaption = document.getElementById("dot-caption");
+
     var exprOrder = ["normal", "smile", "oh", "pout"];
     var currentExprIdx = 0;
+    var currentExpr = "normal";
+    var currentOutfit = "default";
+    var sleepFrame = 0;
+    var surprised = false;
+    var surpriseTimer = null;
+
+    function getArtBase() {
+      return currentOutfit === "default"
+        ? "/assets/guild/art/"
+        : "/assets/guild/art/outfits/" + currentOutfit + "/";
+    }
+
+    function updateSprites() {
+      var base = getArtBase();
+      if (portrait) {
+        portrait.src = base + currentExpr + ".webp";
+      }
+      if (dotImg) {
+        dotImg.src = surprised
+          ? base + "dot_surprise_0.webp"
+          : base + "dot_sleep_" + sleepFrame + ".webp";
+      }
+    }
 
     function setExpr(expr) {
-      if (!portrait) return;
-      portrait.src = "/assets/guild/art/" + expr + ".webp";
+      currentExpr = expr;
       exprBtns.forEach(function (b) {
         var active = b.getAttribute("data-expr") === expr;
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       currentExprIdx = Math.max(0, exprOrder.indexOf(expr));
+      updateSprites();
+    }
+
+    function setOutfit(outfit) {
+      currentOutfit = outfit || "default";
+      outfitBtns.forEach(function (b) {
+        var active = b.getAttribute("data-outfit") === currentOutfit;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      if (outfitPackBadge) {
+        outfitPackBadge.classList.toggle("is-hidden", currentOutfit === "default");
+      }
+      updateSprites();
     }
 
     exprBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         setExpr(btn.getAttribute("data-expr"));
+      });
+    });
+
+    outfitBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setOutfit(btn.getAttribute("data-outfit"));
       });
     });
 
@@ -330,13 +379,7 @@
     }
 
     // Pixel sprite sleep animation + tap surprise
-    var dotImg = document.getElementById("dot-sprite-img");
-    var dotBtn = document.getElementById("dot-tap-btn");
-    var dotCaption = document.getElementById("dot-caption");
     if (dotImg && dotBtn) {
-      var sleepFrame = 0;
-      var surprised = false;
-      var surpriseTimer = null;
       var reducedMotion =
         global.matchMedia &&
         global.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -345,13 +388,13 @@
         setInterval(function () {
           if (surprised) return;
           sleepFrame = sleepFrame === 0 ? 1 : 0;
-          dotImg.src = "/assets/guild/art/dot_sleep_" + sleepFrame + ".webp";
+          dotImg.src = getArtBase() + "dot_sleep_" + sleepFrame + ".webp";
         }, 900);
       }
 
       dotBtn.addEventListener("click", function () {
         surprised = true;
-        dotImg.src = "/assets/guild/art/dot_surprise_0.webp";
+        dotImg.src = getArtBase() + "dot_surprise_0.webp";
         var lang = typeof global.atelierGetLang === "function" ? global.atelierGetLang() : "ja";
         if (dotCaption) {
           dotCaption.textContent = lang === "en" ? "\"Ah! I'm awake!\"" : "「はっ！お、起きてます！」";
@@ -359,7 +402,7 @@
         clearTimeout(surpriseTimer);
         surpriseTimer = setTimeout(function () {
           surprised = false;
-          dotImg.src = "/assets/guild/art/dot_sleep_0.webp";
+          dotImg.src = getArtBase() + "dot_sleep_0.webp";
           if (dotCaption) {
             var curLang = typeof global.atelierGetLang === "function" ? global.atelierGetLang() : "ja";
             dotCaption.textContent =

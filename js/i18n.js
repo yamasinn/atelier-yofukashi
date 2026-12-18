@@ -98,8 +98,8 @@
         en: "Watch 15s Trailer"
       },
       checkDevInfo: {
-        ja: "開発情報をチェック",
-        en: "Development Info"
+        ja: "ゲームの詳細を見る",
+        en: "View Game Details"
       }
     },
 
@@ -111,6 +111,14 @@
       pv: {
         ja: "15秒PV",
         en: "15s Trailer"
+      },
+      features: {
+        ja: "特徴",
+        en: "Features"
+      },
+      works: {
+        ja: "作品一覧",
+        en: "Titles"
       },
       themes: {
         ja: "ゲーム体験",
@@ -319,6 +327,11 @@
       exprSmile: { ja: "笑顔", en: "Smile" },
       exprOh: { ja: "驚き", en: "Surprised" },
       exprPout: { ja: "むくれ", en: "Pout" },
+      outfitDefault: { ja: "通常衣装", en: "Default" },
+      outfitNap: { ja: "お昼寝", en: "Nap Pajamas" },
+      outfitFormal: { ja: "王都の正装", en: "Royal Gala" },
+      outfitHoliday: { ja: "休日の私服", en: "Day-Off Casual" },
+      outfitPackTag: { ja: "特別支援パック特典", en: "Special Supporter Pack" },
       portraitAlt: { ja: "受付嬢の立ち絵", en: "Guild Receptionist portrait" },
       dotTitle: { ja: "ドット絵もいます", en: "Pixel Art Sprite" },
       dotHint: {
@@ -498,6 +511,9 @@
   function detectInitialLang() {
     var q = getQueryLang();
     if (q) return q;
+    if (window.location.pathname.indexOf("/en/") === 0 || window.location.pathname === "/en") {
+      return "en";
+    }
     var saved = getSavedLang();
     if (saved) return saved;
     var navLang = (

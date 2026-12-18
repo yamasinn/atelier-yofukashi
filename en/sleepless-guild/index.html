@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-release-status="coming_soon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guild Master Can't Sleep | Guild Management RPG | Atelier Yofukashi</title>
+  <meta name="description" content="Recruit adventurers, craft gear, and rebuild a guild on the brink of bankruptcy. Free to play, no paid gacha, single-player Guild Management RPG for Android.">
+  <link rel="canonical" href="https://atelier-yofukashi.vercel.app/en/sleepless-guild/">
+  <link rel="alternate" hreflang="ja" href="https://atelier-yofukashi.vercel.app/sleepless-guild/">
+  <link rel="alternate" hreflang="en" href="https://atelier-yofukashi.vercel.app/en/sleepless-guild/">
+  <link rel="alternate" hreflang="x-default" href="https://atelier-yofukashi.vercel.app/sleepless-guild/">
+  <meta property="og:title" content="Guild Master Can't Sleep | Guild Management RPG | Atelier Yofukashi">
+  <meta property="og:description" content="Recruit adventurers, craft gear, and rebuild a guild on the brink of bankruptcy. Free to play, no paid gacha, single-player Guild Management RPG for Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://atelier-yofukashi.vercel.app/en/sleepless-guild/">
+  <meta property="og:image" content="https://atelier-yofukashi.vercel.app/assets/guild/ogp-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Atelier Yofukashi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guild Master Can't Sleep | Guild Management RPG | Atelier Yofukashi">
+  <meta name="twitter:description" content="Recruit adventurers, craft gear, and rebuild a guild on the brink of bankruptcy. Free to play, no paid gacha, single-player Guild Management RPG for Android.">
+  <meta name="twitter:image" content="https://atelier-yofukashi.vercel.app/assets/guild/ogp-en.jpg">
+  <link rel="icon" type="image/webp" href="/assets/guild/art/app_icon.webp">
+  <link rel="apple-touch-icon" href="/images/app_icon.jpg">
+  <link rel="preload" as="image" href="/assets/guild/art/title_receptionist.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "ギルドマスターは眠れない",
+      "alternateName": "Guild Master Can't Sleep",
+      "genre": "Guild Management Simulation RPG",
+      "gamePlatform": "Android",
+      "applicationCategory": "Game",
+      "operatingSystem": "Android",
+      "author": {
+        "@type": "Organization",
+        "name": "Atelier Yofukashi",
+        "url": "https://atelier-yofukashi.vercel.app/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "url": "https://atelier-yofukashi.vercel.app/sleepless-guild/"
+    }
+  </script>
+</head>
+<body data-i18n-page="sleeplessGuild">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <nav class="top-nav" aria-label="メインナビゲーション" data-i18n-aria-label="nav.aria">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="/">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span>&larr; Atelier Yofukashi</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#pv" data-i18n="nav.pv">15秒PV</a>
+          <a href="#themes" data-i18n="nav.themes">ゲーム体験</a>
+          <a href="#receptionist" data-i18n="nav.receptionist">受付嬢</a>
+          <a href="#gallery" data-i18n="nav.gallery">画面紹介</a>
+          <a href="#policy" data-i18n="nav.policy">課金方針</a>
+          <a href="#support" data-i18n="common.supportPage">サポート・不具合報告</a>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-toggle-btn is-active" data-lang-btn="ja" aria-pressed="true">JP</button>
+          <button type="button" class="lang-toggle-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-kicker" data-i18n="hero.kicker">ギルド経営シミュレーションRPG</span>
+        <img id="hero-title-logo" class="hero-title-logo" src="/assets/guild/art/title_logo_en.webp" alt="ギルドマスターは眠れない タイトルロゴ" data-i18n-alt="hero.logoAlt" width="760" height="240">
+        <h1 class="hero-catch-main" data-i18n="hero.catchMain">冒険者は、指示を聞かない。</h1>
+        <p class="hero-catch-sub" data-i18n="hero.catchSub">受付嬢は、今日も眠い。</p>
+        <p class="hero-desc" data-i18n="hero.desc">
+          冒険者を雇い、装備を作り、ギルドを経営する。ときには勝手に出撃する冒険者たちに振り回されながら、破産寸前のギルドを立て直そう。
+        </p>
+        <div class="hero-badges">
+          <span class="pill-badge" data-i18n="hero.badgeFree">基本プレイ無料</span>
+          <span class="pill-badge" data-i18n="hero.badgeNoGacha">有料ガチャなし</span>
+          <span class="pill-badge sage" data-i18n="hero.badgeSolo">シングルプレイ</span>
+          <span class="pill-badge sage" data-i18n="hero.badgeAndroid">Android</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="#download" data-release-only="released" data-google-play-link data-cta-loc="hero" target="_blank" rel="noopener noreferrer" data-i18n="common.downloadGooglePlay">Google Playで無料ダウンロード</a>
+          <span class="btn btn-muted-tag" data-release-only="coming_soon" data-i18n="common.releaseSoonTag">Google Play 配信予定</span>
+          <a class="btn btn-gold" href="#pv" data-release-only="coming_soon" data-i18n="common.watchPv15s">15秒でゲームを見る</a>
+          <a class="btn btn-brass-outline" href="#pv" data-release-only="released" data-i18n="common.watchPv15s">15秒でゲームを見る</a>
+          <a class="btn btn-brass-outline" href="#themes" data-release-only="coming_soon" data-i18n="nav.themes">ゲーム体験</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-receptionist-frame">
+          <img class="hero-receptionist" src="/assets/guild/art/title_receptionist.webp" alt="ギルドの受付嬢" data-i18n-alt="hero.receptionistAlt" width="388" height="820" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-wrap">
+    <!-- 15s PV Section -->
+    <section id="pv" class="classical-card" aria-labelledby="pv-title">
+      <span class="card-kicker" data-i18n="pv.kicker">15-SECOND TRAILER</span>
+      <h2 id="pv-title" class="card-title" data-i18n="pv.title">15秒でわかる『ギルドマスターは眠れない』</h2>
+      <div class="pv-grid">
+        <div class="pv-player-wrap">
+          <div class="pv-video-frame">
+            <video id="pv-video" class="pv-video" controls playsinline preload="none" poster="/assets/guild/en/main.webp" src="/assets/guild/en/main.mp4"></video>
+          </div>
+          <p class="pv-note" data-i18n="pv.note">※ タップで再生・音声ONにできます（自動再生なし）</p>
+        </div>
+        <div>
+          <div class="pv-tabs" role="group" aria-label="Trailer version">
+            <button type="button" class="tab-btn is-active" data-pv-tab="main" aria-pressed="true" data-i18n="pv.tabMain">メインPV（ローランド編）</button>
+            <button type="button" class="tab-btn" data-pv-tab="alt" aria-pressed="false" data-i18n="pv.tabAlt">別バージョン（労災編）</button>
+          </div>
+          <h3 style="margin:0 0 10px;font-size:1.18rem;color:var(--accent-gold-bright);" data-i18n="pv.copyTitle">命令無視も、赤字も、全部ギルドマスターの仕事。</h3>
+          <p class="card-text muted" data-i18n="pv.copyBody">
+            遠征の采配、勝手に出撃してしまう仲間、工房での装備厳選、そして翌朝届くギルド新聞。1日ごとにドラマが積み上がる手触りを、15秒の映像でご覧ください。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Gameplay Experience Themes -->
+    <section id="themes" class="classical-card" aria-labelledby="themes-title">
+      <span class="card-kicker" data-i18n="themes.kicker">GAMEPLAY EXPERIENCE</span>
+      <h2 id="themes-title" class="card-title" data-i18n="themes.title">眠れない夜に味わう、6つのギルド体験</h2>
+      <p class="card-text muted" data-i18n="themes.lead">
+        数値やシステムを覚える前に、まずはギルドで起きる「ひと晩の出来事」をご紹介します。
+      </p>
+      <div class="themes-grid">
+        <article class="theme-card">
+          <button type="button" class="theme-shot-btn" data-theme-btn="game/01_dispatch_world_map.webp" data-full="/assets/guild/en/game/01_dispatch_world_map.webp" data-caption-ja="01 冒険者は、思い通りに動かない。" data-caption-en="01 Adventurers Don't Always Listen." data-caption="01 冒険者は、思い通りに動かない。">
+            <img class="theme-shot-img" data-theme-img="game/01_dispatch_world_map.webp" src="/assets/guild/en/game/01_dispatch_world_map.webp" alt="ワールドマップと特命派遣の画面" data-i18n-alt="themes.t1Alt" width="360" height="640" loading="lazy">
+          </button>
+          <div>
+            <div class="theme-num">01 / AUTONOMY</div>
+            <h3 class="theme-heading" data-i18n="themes.t1Title">01 冒険者は、思い通りに動かない。</h3>
+            <p class="theme-desc" data-i18n="themes.t1Desc">
+              慎重な冒険者もいれば、好戦的な冒険者もいる。命令を待たずに出撃してしまう者も。誰を雇い、誰に何を任せるか。それがギルドマスターの仕事です。
+            </p>
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <button type="button" class="theme-shot-btn" data-theme-btn="game/03_unique_loot_drop.webp" data-full="/assets/guild/en/game/03_unique_loot_drop.webp" data-caption-ja="02 伝説の装備は、自分で作る。" data-caption-en="02 Forge Your Own Legendaries." data-caption="02 伝説の装備は、自分で作る。">
+            <img class="theme-shot-img" data-theme-img="game/03_unique_loot_drop.webp" src="/assets/guild/en/game/03_unique_loot_drop.webp" alt="工房でのユニーク装備獲得画面" data-i18n-alt="themes.t2Alt" width="360" height="640" loading="lazy">
+          </button>
+          <div>
+            <div class="theme-num">02 / CRAFTING</div>
+            <h3 class="theme-heading" data-i18n="themes.t2Title">02 伝説の装備は、自分で作る。</h3>
+            <p class="theme-desc" data-i18n="themes.t2Desc">
+              遠征で素材を集め、工房で装備を作成。同じ武器でも品質や追加効果によって性能が変化。理想の一本を求めて、もう一度遠征へ。
+            </p>
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <button type="button" class="theme-shot-btn" data-theme-btn="game/02_home_guild_overview.webp" data-full="/assets/guild/en/game/02_home_guild_overview.webp" data-caption-ja="03 赤字も、人間関係も、経営のうち。" data-caption-en="03 Budgets &amp; Morale Matter." data-caption="03 赤字も、人間関係も、経営のうち。">
+            <img class="theme-shot-img" data-theme-img="game/02_home_guild_overview.webp" src="/assets/guild/en/game/02_home_guild_overview.webp" alt="ギルド経営サマリーと拠点ホーム画面" data-i18n-alt="themes.t3Alt" width="360" height="640" loading="lazy">
+          </button>
+          <div>
+            <div class="theme-num">03 / MANAGEMENT</div>
+            <h3 class="theme-heading" data-i18n="themes.t3Title">03 赤字も、人間関係も、経営のうち。</h3>
+            <p class="theme-desc" data-i18n="themes.t3Desc">
+              冒険者を増やせば維持費が増える。宿舎が足りなければ、不満も溜まる。強い冒険者を集めるだけでは、ギルドは生き残れません。
+            </p>
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <button type="button" class="theme-shot-btn" data-theme-btn="game/04_clan_member_build.webp" data-full="/assets/guild/en/game/04_clan_member_build.webp" data-caption-ja="04 この冒険者を、どう育てるか。" data-caption-en="04 Shape Every Adventurer's Build." data-caption="04 この冒険者を、どう育てるか。">
+            <img class="theme-shot-img" data-theme-img="game/04_clan_member_build.webp" src="/assets/guild/en/game/04_clan_member_build.webp" alt="冒険者の育成・転職・装備編成画面" data-i18n-alt="themes.t4Alt" width="360" height="640" loading="lazy">
+          </button>
+          <div>
+            <div class="theme-num">04 / TACTICS</div>
+            <h3 class="theme-heading" data-i18n="themes.t4Title">04 この冒険者を、どう育てるか。</h3>
+            <p class="theme-desc" data-i18n="themes.t4Desc">
+              個性も、得意な仕事も、成長の仕方も異なる仲間たち。編成、装備、転職、スキルの組み合わせから、自分だけの戦術を見つけよう。
+            </p>
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <button type="button" class="theme-shot-btn" data-theme-btn="game/07a_hardcore_result.webp" data-full="/assets/guild/en/game/07a_hardcore_result.webp" data-caption-ja="05 4人で出発。帰還は3人。" data-caption-en="05 Four Depart. Three Return." data-caption="05 4人で出発。帰還は3人。">
+            <img class="theme-shot-img" data-theme-img="game/07a_hardcore_result.webp" src="/assets/guild/en/game/07a_hardcore_result.webp" alt="ハードコアモードの遠征結果画面" data-i18n-alt="themes.t5Alt" width="360" height="640" loading="lazy">
+          </button>
+          <div>
+            <div class="theme-num">05 / RISK &amp; RETREAT</div>
+            <h3 class="theme-heading" data-i18n="themes.t5Title">05 4人で出発。帰還は3人。</h3>
+            <p class="theme-desc" data-i18n="themes.t5Desc">
+              遠征の結果によっては、大切な仲間を失うことも。無事に帰還させるために、どこまで挑戦し、いつ撤退するのか。あなたの判断が、ギルドの歴史になります。
+            </p>
+            <p class="theme-note" data-i18n="themes.t5Note">
+              ※ 仲間のロスト（永久離脱）はハードコア設定や高リスク遠征などの選択時に発生する要素です。
+            </p>
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <button type="button" class="theme-shot-btn" data-theme-btn="game/06_crisis_three_routes.webp" data-full="/assets/guild/en/game/06_crisis_three_routes.webp" data-caption-ja="06 世界を救う方法は、ひとつじゃない。" data-caption-en="06 More Than One Way to Save the Realm." data-caption="06 世界を救う方法は、ひとつじゃない。">
+            <img class="theme-shot-img" data-theme-img="game/06_crisis_three_routes.webp" src="/assets/guild/en/game/06_crisis_three_routes.webp" alt="5大派閥と3ルートのクライシス画面" data-i18n-alt="themes.t6Alt" width="360" height="640" loading="lazy">
+          </button>
+          <div>
+            <div class="theme-num">06 / ENDINGS</div>
+            <h3 class="theme-heading" data-i18n="themes.t6Title">06 世界を救う方法は、ひとつじゃない。</h3>
+            <p class="theme-desc" data-i18n="themes.t6Desc">
+              武力、商業、叡智。5つの派閥との関係を築きながら、ギルドの未来を切り開こう。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Receptionist Showcase -->
+    <section id="receptionist" class="classical-card" aria-labelledby="receptionist-title">
+      <span class="card-kicker" data-i18n="receptionist.kicker">CHARACTER SPOTLIGHT</span>
+      <h2 id="receptionist-title" class="card-title" data-i18n="receptionist.title">「あなたより先に、眠るかもしれません。」</h2>
+      <div class="receptionist-layout">
+        <div class="receptionist-stage">
+          <button id="receptionist-portrait-btn" type="button" class="receptionist-portrait-btn" aria-label="Change receptionist expression">
+            <img id="receptionist-portrait-img" class="receptionist-portrait-img" src="/assets/guild/art/normal.webp" alt="受付嬢の立ち絵" data-i18n-alt="receptionist.portraitAlt" width="420" height="560" loading="lazy">
+          </button>
+          <div class="expr-buttons" role="group" aria-label="Receptionist expressions">
+            <button type="button" class="expr-btn is-active" data-expr="normal" aria-pressed="true" data-i18n="receptionist.exprNormal">通常</button>
+            <button type="button" class="expr-btn" data-expr="smile" aria-pressed="false" data-i18n="receptionist.exprSmile">笑顔</button>
+            <button type="button" class="expr-btn" data-expr="oh" aria-pressed="false" data-i18n="receptionist.exprOh">驚き</button>
+            <button type="button" class="expr-btn" data-expr="pout" aria-pressed="false" data-i18n="receptionist.exprPout">むくれ</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="outfit-bar" role="group" aria-label="Receptionist outfits">
+            <button type="button" class="tab-btn is-active" data-outfit="default" aria-pressed="true" data-i18n="receptionist.outfitDefault">通常衣装</button>
+            <button type="button" class="tab-btn" data-outfit="nap" aria-pressed="false" data-i18n="receptionist.outfitNap">お昼寝</button>
+            <button type="button" class="tab-btn" data-outfit="formal" aria-pressed="false" data-i18n="receptionist.outfitFormal">王都の正装</button>
+            <button type="button" class="tab-btn" data-outfit="holiday" aria-pressed="false" data-i18n="receptionist.outfitHoliday">休日の私服</button>
+            <span id="outfit-pack-badge" class="outfit-badge is-hidden" data-i18n="receptionist.outfitPackTag">特別支援パック特典</span>
+          </div>
+          <p class="card-text" data-i18n="receptionist.lead">
+            冒険者の手配から経営状況の報告まで、ギルドを支える頼れる受付嬢。仕事はできる。でも、ちょっと眠い。
+          </p>
+          <div class="receptionist-subgrid">
+            <div class="dot-stage">
+              <div class="sans" style="font-size:0.78rem;font-weight:700;color:var(--accent-gold-bright);margin-bottom:8px;" data-i18n="receptionist.dotTitle">ドット絵もいます</div>
+              <button id="dot-tap-btn" type="button" class="dot-tap-btn" aria-label="Wake up pixel receptionist">
+                <img id="dot-sprite-img" class="dot-sprite" src="/assets/guild/art/dot_sleep_0.webp" alt="Pixel receptionist" width="72" height="72" loading="lazy">
+              </button>
+              <div id="dot-caption" class="dot-caption" data-i18n="receptionist.dotHint">タップすると目を覚まします</div>
+            </div>
+
+            <div class="voice-box">
+              <div class="voice-header">
+                <h3 class="voice-title" data-i18n="receptionist.voiceTitle">サンプルボイス</h3>
+                <span class="voice-lang-tag" data-i18n="receptionist.voiceLangTag">日本語ボイス</span>
+              </div>
+              <div id="voice-list" class="voice-list"></div>
+            </div>
+          </div>
+          <p class="outfit-note" data-i18n="receptionist.outfitNote">
+            ※ 「お昼寝」「王都の正装」「休日の私服」などの限定衣装は、ゲーム内の特別支援パック特典として収録されています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section id="gallery" class="classical-card" aria-labelledby="gallery-title">
+      <span class="card-kicker" data-i18n="gallery.kicker">SCREENSHOTS</span>
+      <h2 id="gallery-title" class="card-title" data-i18n="gallery.title">ゲーム画面＆ストア紹介ビジュアル</h2>
+      <div class="gallery-toolbar">
+        <div class="pv-tabs" role="group" aria-label="Screenshot category">
+          <button type="button" class="tab-btn is-active" data-gallery-tab="store" aria-pressed="true" data-i18n="gallery.tabStore">紹介ビジュアル（ストア画像）</button>
+          <button type="button" class="tab-btn" data-gallery-tab="game" aria-pressed="false" data-i18n="gallery.tabGame">実際のゲーム画面</button>
+        </div>
+      </div>
+      <div id="gallery-track" class="gallery-track"></div>
+      <p class="shot-hint" data-i18n="gallery.hint">※ 横にスワイプ、またはタップ／クリックで拡大表示できます。</p>
+    </section>
+
+    <!-- Monetization Policy -->
+    <section id="policy" class="classical-card" aria-labelledby="policy-title">
+      <span class="card-kicker" data-i18n="policy.kicker">FAIR MONETIZATION</span>
+      <h2 id="policy-title" class="card-title" data-i18n="policy.title">「ガチャを回すより、ゲームを遊ぶほうが楽しい。」</h2>
+      <p class="card-text muted" data-i18n="policy.lead">
+        強い仲間との出会いも、伝説の装備を手に入れる喜びも、ゲームの中で味わってほしい。『ギルドマスターは眠れない』には、有料のキャラクターガチャや装備ガチャはありません。基本プレイは無料。ゲームを気に入っていただけた方に向けて、便利な機能や受付嬢の限定衣装・ボイスなどを収録した買い切りの支援パックをご用意しています。
+      </p>
+      <div class="policy-grid">
+        <div class="policy-item">
+          <h3 data-i18n="policy.p1Title">有料ガチャなし</h3>
+          <p data-i18n="policy.p1Desc">キャラガチャ・装備ガチャは一切ありません。探索とクラフトで自分の戦力を育てられます。</p>
+        </div>
+        <div class="policy-item">
+          <h3 data-i18n="policy.p2Title">基本プレイ無料</h3>
+          <p data-i18n="policy.p2Desc">エンディングまで無料でプレイ可能。スタミナ課金や月額サブスクリプションもありません。</p>
+        </div>
+        <div class="policy-item">
+          <h3 data-i18n="policy.p3Title">任意のリワード広告</h3>
+          <p data-i18n="policy.p3Desc">広告視聴はプレイヤーの任意です。強制割り込みに頼らないテンポを大切にしています。</p>
+        </div>
+        <div class="policy-item">
+          <h3 data-i18n="policy.p4Title">買い切り支援パック</h3>
+          <p data-i18n="policy.p4Desc">ゲームを気に入った方向けに、快適機能の解放や受付嬢の限定衣装・ボイスを収録した買い切りパックを用意しています。</p>
+        </div>
+      </div>
+      <p class="policy-price-note" data-i18n="policy.priceNote">
+        日本国内価格の目安：通常支援パック 480円 / 特別支援パック 1,200円 / 差額アップグレード 720円（海外ストアでは現地通貨の価格が適用されます）。
+      </p>
+    </section>
+
+    <!-- Download CTA -->
+    <section id="download" class="classical-card" aria-labelledby="download-title">
+      <span class="card-kicker" data-i18n="download.kicker">PLAY ON ANDROID</span>
+      <h2 id="download-title" class="card-title" data-release-only="coming_soon" data-i18n="download.titleSoon">Google Play にて配信準備中</h2>
+      <h2 class="card-title" data-release-only="released" data-i18n="download.titleReleased">今すぐギルドの灯りをともそう</h2>
+      <div class="cta-panel">
+        <img class="cta-icon" src="/assets/guild/art/app_icon.webp" alt="ギルドマスターは眠れない アプリアイコン" width="112" height="112" loading="lazy">
+        <div>
+          <p class="card-text muted" data-release-only="coming_soon" data-i18n="download.descSoon">
+            現在リリースに向けて最終調整を進めています。公開後はこのページから直接 Google Play へアクセスできるようになります。
+          </p>
+          <p class="card-text muted" data-release-only="released" data-i18n="download.descReleased">
+            基本プレイ無料・有料ガチャなし・シングルプレイ。今すぐダウンロードして、破産寸前のギルドを立て直しましょう。
+          </p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#download" data-release-only="released" data-google-play-link data-cta-loc="download_panel" target="_blank" rel="noopener noreferrer" data-i18n="common.downloadGooglePlay">Google Playで無料ダウンロード</a>
+            <span class="btn btn-muted-tag" data-release-only="coming_soon" data-i18n="common.releaseSoonTag">Google Play 配信予定</span>
+            <a class="btn btn-brass-outline" href="/" data-i18n="common.backToStudio">Atelier Yofukashi トップ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Links -->
+    <section id="support" class="classical-card" aria-labelledby="support-title">
+      <span class="card-kicker" data-i18n="support.kicker">SUPPORT &amp; LINKS</span>
+      <h2 id="support-title" class="card-title" data-i18n="support.title">お問い合わせ・ポリシー・公式SNS</h2>
+      <div class="support-grid">
+        <div class="support-sub">
+          <h3 data-i18n="support.contactTitle">お問い合わせ・不具合報告</h3>
+          <p class="card-text muted" style="font-size:0.86rem;margin-bottom:10px;" data-i18n="support.contactDesc">
+            ゲームの不具合報告、ご意見・ご要望は専用サポートフォームまたはメールにて受け付けています。
+          </p>
+          <p style="margin:0 0 12px;">
+            <a class="contact-mail" href="mailto:atelier.yofukashi@gmail.com">atelier.yofukashi@gmail.com</a>
+          </p>
+          <a class="btn btn-brass-outline btn-sm" href="/sleepless-guild/support/" data-i18n="support.openSupportForm">サポートフォームを開く</a>
+        </div>
+        <div class="support-sub">
+          <h3 data-i18n="support.docsTitle">ポリシー・公式アカウント</h3>
+          <div class="actions" style="justify-content:flex-start;">
+            <a class="btn btn-brass-outline btn-sm" href="/sleepless-guild/privacy/" data-i18n="common.privacyPolicy" data-i18n-href="common.privacyHref">プライバシーポリシー</a>
+            <a id="press-kit-link" class="btn btn-brass-outline btn-sm is-hidden" href="#support" target="_blank" rel="noopener noreferrer" data-i18n="support.pressKit">プレスキット（メディア向け）</a>
+          </div>
+          <div id="social-links-row" class="social-row is-hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/" data-i18n="common.backToStudio">Atelier Yofukashi トップ</a>
+        <a href="#top" data-i18n="common.backToTop">トップへ</a>
+        <a href="/sleepless-guild/support/" data-i18n="common.supportPage">サポート・不具合報告</a>
+        <a href="/sleepless-guild/privacy/" data-i18n="common.privacyPolicy" data-i18n-href="common.privacyHref">プライバシーポリシー</a>
+      </div>
+      <p style="margin:0;">&copy; 2026 Atelier Yofukashi</p>
+    </footer>
+  </main>
+
+  <div class="mobile-sticky-cta" data-release-only="released">
+    <a class="btn btn-gold" href="#download" data-google-play-link data-cta-loc="mobile_sticky" target="_blank" rel="noopener noreferrer" data-i18n="common.downloadGooglePlay">Google Playで無料ダウンロード</a>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-controls">
+        <button id="lightbox-prev" type="button" class="lightbox-btn" data-i18n="common.prev">前へ</button>
+        <button id="lightbox-close" type="button" class="lightbox-btn" data-i18n="common.close">閉じる</button>
+        <button id="lightbox-next" type="button" class="lightbox-btn" data-i18n="common.next">次へ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/site-config.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/lp.js"></script>
+</body>
+</html>

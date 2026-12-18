@@ -6,12 +6,14 @@
   <title>ギルドマスターは眠れない｜ガチャなしのギルド経営RPG｜Atelier Yofukashi</title>
   <meta name="description" content="冒険者を雇い、装備を作り、破産寸前のギルドを立て直そう。基本プレイ無料・有料ガチャなし・シングルプレイのギルド経営シミュレーションRPG『ギルドマスターは眠れない』公式サイト。">
   <link rel="canonical" href="https://atelier-yofukashi.vercel.app/sleepless-guild/">
-  <link rel="alternate" hreflang="ja" href="https://atelier-yofukashi.vercel.app/sleepless-guild/?lang=ja">
-  <link rel="alternate" hreflang="en" href="https://atelier-yofukashi.vercel.app/sleepless-guild/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://atelier-yofukashi.vercel.app/sleepless-guild/">
+  <link rel="alternate" hreflang="en" href="https://atelier-yofukashi.vercel.app/en/sleepless-guild/">
   <link rel="alternate" hreflang="x-default" href="https://atelier-yofukashi.vercel.app/sleepless-guild/">
   <meta property="og:title" content="ギルドマスターは眠れない｜ガチャなしのギルド経営RPG｜Atelier Yofukashi">
   <meta property="og:description" content="「冒険者は、指示を聞かない。受付嬢は、今日も眠い。」基本プレイ無料・有料ガチャなしのギルド経営シミュレーションRPG。">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://atelier-yofukashi.vercel.app/sleepless-guild/">
   <meta property="og:image" content="https://atelier-yofukashi.vercel.app/assets/guild/ogp-ja.jpg">
   <meta property="og:image:width" content="1200">
@@ -88,7 +90,6 @@
         <img id="hero-title-logo" class="hero-title-logo" src="/assets/guild/art/title_logo_ja.webp" alt="ギルドマスターは眠れない タイトルロゴ" data-i18n-alt="hero.logoAlt" width="760" height="240">
         <h1 class="hero-catch-main" data-i18n="hero.catchMain">冒険者は、指示を聞かない。</h1>
         <p class="hero-catch-sub" data-i18n="hero.catchSub">受付嬢は、今日も眠い。</p>
-        <p class="hero-game-name" data-i18n="common.gameTitle">ギルドマスターは眠れない</p>
         <p class="hero-desc" data-i18n="hero.desc">
           冒険者を雇い、装備を作り、ギルドを経営する。ときには勝手に出撃する冒険者たちに振り回されながら、破産寸前のギルドを立て直そう。
         </p>
@@ -109,7 +110,7 @@
 
       <div class="hero-visual">
         <div class="hero-receptionist-frame">
-          <img class="hero-receptionist" src="/assets/guild/art/title_receptionist.webp" alt="ギルドの受付嬢" data-i18n-alt="hero.receptionistAlt" width="540" height="720" fetchpriority="high">
+          <img class="hero-receptionist" src="/assets/guild/art/title_receptionist.webp" alt="ギルドの受付嬢" data-i18n-alt="hero.receptionistAlt" width="388" height="820" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -249,6 +250,13 @@
         </div>
 
         <div>
+          <div class="outfit-bar" role="group" aria-label="Receptionist outfits">
+            <button type="button" class="tab-btn is-active" data-outfit="default" aria-pressed="true" data-i18n="receptionist.outfitDefault">通常衣装</button>
+            <button type="button" class="tab-btn" data-outfit="nap" aria-pressed="false" data-i18n="receptionist.outfitNap">お昼寝</button>
+            <button type="button" class="tab-btn" data-outfit="formal" aria-pressed="false" data-i18n="receptionist.outfitFormal">王都の正装</button>
+            <button type="button" class="tab-btn" data-outfit="holiday" aria-pressed="false" data-i18n="receptionist.outfitHoliday">休日の私服</button>
+            <span id="outfit-pack-badge" class="outfit-badge is-hidden" data-i18n="receptionist.outfitPackTag">特別支援パック特典</span>
+          </div>
           <p class="card-text" data-i18n="receptionist.lead">
             冒険者の手配から経営状況の報告まで、ギルドを支える頼れる受付嬢。仕事はできる。でも、ちょっと眠い。
           </p>
