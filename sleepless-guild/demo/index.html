@@ -43,6 +43,211 @@
 
   <title>Guild Master Can't Sleep - Web Demo</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    (function (global) {
+      "use strict";
+      var CONFIG = {
+        analyticsEnabled: true,
+        ga4MeasurementId: "G-BN0QCHVE0V",
+        analyticsDebug: false,
+        gameId: "guild_master_cant_sleep"
+      };
+      var CONSENT_KEY = "atelier_ga4_consent";
+      var memoryConsent = (function () {
+        try {
+          var v = global.localStorage.getItem(CONSENT_KEY);
+          return v === "granted" || v === "denied" ? v : null;
+        } catch (e) {
+          return null;
+        }
+      })();
+      var pageLoadTs = Date.now();
+      var gtagLoaded = false;
+      var gtagConfigured = false;
+      var pendingDemoOpen = null;
+      var hasRejectedThisSession = false;
+
+      function isProductionHost() {
+        try {
+          var h = (global.location.hostname || "").toLowerCase();
+          var p = global.location.protocol || "";
+          // 本番ドメイン（atelier-yofukashi.vercel.app）のみ本番GA4へ送信し、ローカル・Vercelプレビュー等は除外
+          return p !== "file:" && h === "atelier-yofukashi.vercel.app";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function applyGaDisableFlag(disabled) {
+        var id = (CONFIG.ga4MeasurementId || "").trim();
+        if (!id) return;
+        try {
+          global["ga-disable-" + id] = !!disabled;
+        } catch (e) {}
+      }
+
+      function clearGaCookies() {
+        try {
+          var cookies = (global.document.cookie || "").split(";");
+          var host = (global.location.hostname || "").toLowerCase();
+          var parts = host.split(".");
+          var domains = [""];
+          if (parts.length >= 2) {
+            domains.push(host);
+            domains.push("." + host);
+            domains.push("." + parts.slice(-2).join("."));
+          }
+          cookies.forEach(function (c) {
+            var eq = c.indexOf("=");
+            var name = (eq > -1 ? c.slice(0, eq) : c).trim();
+            if (name === "_ga" || name.indexOf("_ga_") === 0 || name === "_gid") {
+              domains.forEach(function (d) {
+                var domAttr = d ? "; domain=" + d : "";
+                global.document.cookie = name + "=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + domAttr;
+              });
+            }
+          });
+        } catch (e) {}
+      }
+
+      function getConsent() {
+        return memoryConsent;
+      }
+
+      function canSendGa4() {
+        var id = (CONFIG.ga4MeasurementId || "").trim();
+        return (
+          CONFIG.analyticsEnabled &&
+          id.length > 0 &&
+          isProductionHost() &&
+          getConsent() === "granted"
+        );
+      }
+
+      function ensureGa4Loaded() {
+        if (!canSendGa4()) {
+          applyGaDisableFlag(true);
+          return false;
+        }
+        var id = CONFIG.ga4MeasurementId.trim();
+        applyGaDisableFlag(false);
+        if (!gtagLoaded) {
+          gtagLoaded = true;
+          global.dataLayer = global.dataLayer || [];
+          if (typeof global.gtag !== "function") {
+            global.gtag = function () {
+              global.dataLayer.push(arguments);
+            };
+          }
+          global.gtag("js", new Date());
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+          s.onerror = function () {};
+          document.head.appendChild(s);
+        }
+        if (!gtagConfigured) {
+          gtagConfigured = true;
+          global.gtag("config", id, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+        }
+        return true;
+      }
+
+      function sendEvent(name, params) {
+        try {
+          if (!canSendGa4()) return;
+          ensureGa4Loaded();
+          if (typeof global.gtag === "function") {
+            global.gtag("event", name, params || {});
+          }
+        } catch (e) {}
+      }
+
+      function flushPendingDemoOpen() {
+        if (pendingDemoOpen && !hasRejectedThisSession && canSendGa4()) {
+          var p = pendingDemoOpen;
+          pendingDemoOpen = null;
+          sendEvent("demo_open", p);
+        }
+      }
+
+      // 初期状態は未同意として送信禁止（同意済み時のみ解除）
+      applyGaDisableFlag(!canSendGa4());
+
+      // HTML到達時点で demo_open を記録（未同意時はメモリ保留し初回同意後に送信）
+      var openParams = {
+        game_id: CONFIG.gameId,
+        platform: "web_demo"
+      };
+      if (canSendGa4()) {
+        sendEvent("demo_open", openParams);
+      } else if (getConsent() === null) {
+        pendingDemoOpen = openParams;
+      }
+
+      var consentListeners = [];
+      function notifyConsentChange(val) {
+        consentListeners.forEach(function (cb) {
+          try { cb(val); } catch (e) {}
+        });
+      }
+
+      // 複数タブ間での同意変更・撤回を追従
+      global.addEventListener("storage", function (e) {
+        if (!e || e.key !== CONSENT_KEY) return;
+        var val = e.newValue === "granted" ? "granted" : (e.newValue === "denied" ? "denied" : null);
+        memoryConsent = val;
+        if (val === "granted") {
+          applyGaDisableFlag(false);
+          ensureGa4Loaded();
+          flushPendingDemoOpen();
+        } else {
+          hasRejectedThisSession = true;
+          pendingDemoOpen = null;
+          applyGaDisableFlag(true);
+          clearGaCookies();
+        }
+        notifyConsentChange(val);
+      });
+
+      global.ATELIER_ANALYTICS_CONFIG = CONFIG;
+      global.atelierAnalytics = {
+        getConsent: getConsent,
+        setConsent: function (granted) {
+          var next = granted ? "granted" : "denied";
+          // 保存失敗時もメモリ状態と ga-disable による撤回を最優先する
+          memoryConsent = next;
+          applyGaDisableFlag(!granted);
+          if (!granted) {
+            hasRejectedThisSession = true;
+            pendingDemoOpen = null;
+            clearGaCookies();
+          }
+          try {
+            global.localStorage.setItem(CONSENT_KEY, next);
+          } catch (e) {}
+          if (granted) {
+            ensureGa4Loaded();
+            flushPendingDemoOpen();
+          }
+          notifyConsentChange(next);
+        },
+        onConsentChange: function (cb) {
+          if (typeof cb === "function") {
+            consentListeners.push(cb);
+          }
+        },
+        track: sendEvent,
+        isProductionHost: isProductionHost,
+        getElapsedMs: function () {
+          return Math.max(0, Date.now() - pageLoadTs);
+        }
+      };
+    })(window);
+  </script>
 </head>
 <body>
   <!--
