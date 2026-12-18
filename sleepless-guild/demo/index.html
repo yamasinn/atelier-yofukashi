@@ -248,8 +248,320 @@
       };
     })(window);
   </script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0e0b09;
+      overflow: hidden;
+    }
+
+    #guild-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(212, 162, 76, 0.16) 0%, rgba(212, 162, 76, 0.05) 30%, rgba(14, 11, 9, 0) 64%),
+        linear-gradient(180deg, #1b1410 0%, #0e0b09 100%);
+      color: #efe6d5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      opacity: 1;
+      transition: opacity 0.3s ease-out;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #guild-loading-overlay.is-hiding {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .guild-loading-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 26px 22px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(33, 27, 24, 0.92) 0%, rgba(22, 18, 16, 0.96) 100%);
+      border: 1px solid rgba(122, 98, 56, 0.68);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(212, 175, 55, 0.16);
+    }
+
+    .guild-loading-title {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #e6c674;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .guild-loading-sprite-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guild-loading-halo {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 204, 96, 0.24) 0%, rgba(242, 204, 96, 0) 70%);
+      animation: guildLanternPulse 2.4s ease-in-out infinite;
+    }
+
+    .guild-loading-sprite {
+      position: relative;
+      z-index: 2;
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      animation: guildSleepBob 1.8s ease-in-out infinite;
+    }
+
+    .guild-loading-sprite.is-loaded {
+      opacity: 1;
+    }
+
+    .guild-loading-fallback {
+      position: absolute;
+      z-index: 1;
+      font-size: 30px;
+      line-height: 1;
+      animation: guildZzzFloat 2s ease-in-out infinite;
+    }
+
+    .guild-loading-zzz {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      z-index: 3;
+      font-size: 16px;
+      opacity: 0.88;
+      animation: guildZzzFloat 2.1s ease-in-out infinite;
+    }
+
+    .guild-loading-quote {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: #efe6d5;
+      line-height: 1.5;
+    }
+
+    .guild-loading-speaker {
+      margin: 0 0 18px;
+      font-size: 11.5px;
+      color: #b7ab96;
+    }
+
+    .guild-loading-divider {
+      height: 1px;
+      margin: 0 auto 14px;
+      width: 72%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+    }
+
+    .guild-loading-status {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: #d8ccb8;
+      letter-spacing: 0.04em;
+    }
+
+    .guild-loading-dots {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guild-loading-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #d4af37;
+      opacity: 0.25;
+      animation: guildDotBlink 1.35s infinite ease-in-out;
+    }
+
+    .guild-loading-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .guild-loading-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes guildLanternPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes guildSleepBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(2px); }
+    }
+
+    @keyframes guildZzzFloat {
+      0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.55; }
+      50% { transform: translateY(-5px) scale(1.05); opacity: 1; }
+    }
+
+    @keyframes guildDotBlink {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.9); }
+      40% { opacity: 1; transform: scale(1.15); }
+    }
+  </style>
 </head>
 <body>
+  <div id="guild-loading-overlay" role="status" aria-live="polite">
+    <div class="guild-loading-card">
+      <h1 id="guild-loading-title" class="guild-loading-title">ギルドマスターは眠れない</h1>
+      <div class="guild-loading-sprite-box">
+        <div class="guild-loading-halo"></div>
+        <span id="guild-loading-fallback" class="guild-loading-fallback" aria-hidden="true">💤</span>
+        <img id="guild-loading-sprite" class="guild-loading-sprite" alt="" width="80" height="80" decoding="async">
+        <span id="guild-loading-zzz" class="guild-loading-zzz" aria-hidden="true" style="display:none;">💤</span>
+      </div>
+      <p id="guild-loading-quote" class="guild-loading-quote">「……あと5分だけ……」</p>
+      <p id="guild-loading-speaker" class="guild-loading-speaker">―― 受付嬢</p>
+      <div class="guild-loading-divider"></div>
+      <p id="guild-loading-status" class="guild-loading-status">ギルドの開業準備中……</p>
+      <div class="guild-loading-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function (global) {
+      "use strict";
+      var overlay = document.getElementById("guild-loading-overlay");
+      if (!overlay) return;
+
+      // 日英出し分け（?lang=en / ?lang=ja 優先、未指定時は navigator.language）
+      var isEn = false;
+      try {
+        var qLang = new URLSearchParams(global.location.search).get("lang");
+        if (qLang === "en") {
+          isEn = true;
+        } else if (qLang === "ja") {
+          isEn = false;
+        } else {
+          var navLang = (global.navigator && global.navigator.language) || "";
+          isEn = navLang.toLowerCase().indexOf("ja") !== 0;
+        }
+      } catch (e) {}
+
+      var titleEl = document.getElementById("guild-loading-title");
+      var quoteEl = document.getElementById("guild-loading-quote");
+      var speakerEl = document.getElementById("guild-loading-speaker");
+      var statusEl = document.getElementById("guild-loading-status");
+      if (isEn) {
+        if (titleEl) titleEl.textContent = "Guild Master Can't Sleep";
+        if (quoteEl) quoteEl.textContent = "\u201CJust five more minutes\u2026\u201D";
+        if (speakerEl) speakerEl.textContent = "\u2014 Your Receptionist";
+        if (statusEl) statusEl.textContent = "Preparing your guild\u2026";
+      }
+
+      // 受付嬢ドット絵（居眠り2コマ）軽量アニメーション ＋ 読込前は💤フォールバック
+      var frames = [
+        "assets/assets/images/receptionist/dot_sleep_0.png",
+        "assets/assets/images/receptionist/dot_sleep_1.png"
+      ];
+      var spriteEl = document.getElementById("guild-loading-sprite");
+      var fallbackEl = document.getElementById("guild-loading-fallback");
+      var zzzEl = document.getElementById("guild-loading-zzz");
+      var frameIdx = 0;
+      var spriteTimer = null;
+      var dismissed = false;
+      var observer = null;
+      var observerDelayTimer = null;
+      var maxWaitTimer = null;
+
+      if (spriteEl) {
+        var preloadNext = new Image();
+        preloadNext.src = frames[1];
+        spriteEl.onload = function () {
+          spriteEl.classList.add("is-loaded");
+          if (fallbackEl) fallbackEl.style.display = "none";
+          if (zzzEl) zzzEl.style.display = "inline";
+        };
+        spriteEl.onerror = function () {
+          if (spriteTimer) {
+            clearInterval(spriteTimer);
+            spriteTimer = null;
+          }
+          spriteEl.style.display = "none";
+          if (zzzEl) zzzEl.style.display = "none";
+          if (fallbackEl) fallbackEl.style.display = "inline";
+        };
+        spriteEl.src = frames[0];
+        spriteTimer = setInterval(function () {
+          if (dismissed || !spriteEl.classList.contains("is-loaded")) return;
+          frameIdx = frameIdx === 0 ? 1 : 0;
+          spriteEl.src = frames[frameIdx];
+        }, 900);
+      }
+
+      function dismissOverlay() {
+        if (dismissed) return;
+        dismissed = true;
+        if (spriteTimer) {
+          clearInterval(spriteTimer);
+          spriteTimer = null;
+        }
+        if (observerDelayTimer) {
+          clearTimeout(observerDelayTimer);
+          observerDelayTimer = null;
+        }
+        if (maxWaitTimer) {
+          clearTimeout(maxWaitTimer);
+          maxWaitTimer = null;
+        }
+        if (observer) {
+          try { observer.disconnect(); } catch (e) {}
+          observer = null;
+        }
+        overlay.classList.add("is-hiding");
+        setTimeout(function () {
+          if (overlay && overlay.parentNode) {
+            overlay.parentNode.removeChild(overlay);
+          }
+        }, 320);
+      }
+
+      // メイン: Flutter の初回フレーム描画完了イベントで即座にフェードアウト
+      global.addEventListener("flutter-first-frame", dismissOverlay, { once: true });
+
+      // フェイルセーフ1: ルート要素出現後、チラつき防止のため3秒待機しても first-frame が来なければ解除
+      if (typeof MutationObserver === "function") {
+        observer = new MutationObserver(function () {
+          if (dismissed || observerDelayTimer) return;
+          if (document.querySelector("flt-glass-pane, flutter-view")) {
+            observerDelayTimer = setTimeout(dismissOverlay, 3000);
+          }
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+
+      // フェイルセーフ2: 最大25秒で必ず解除
+      maxWaitTimer = setTimeout(dismissOverlay, 25000);
+    })(window);
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
