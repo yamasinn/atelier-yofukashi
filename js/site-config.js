@@ -88,6 +88,14 @@
   }
 
   var CONSENT_KEY = "atelier_ga4_consent";
+  var memoryConsent = (function () {
+    try {
+      var v = localStorage.getItem(CONSENT_KEY);
+      return v === "granted" || v === "denied" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  })();
   var gtagLoaded = false;
   var gtagConfigured = false;
   var debugEvents = [];
@@ -104,11 +112,39 @@
   }
 
   function getConsent() {
+    return memoryConsent;
+  }
+
+  function applyGaDisableFlag(disabled) {
+    var id = (SITE_CONFIG.ga4MeasurementId || "").trim();
+    if (!id) return;
     try {
-      var v = localStorage.getItem(CONSENT_KEY);
-      if (v === "granted" || v === "denied") return v;
+      global["ga-disable-" + id] = !!disabled;
     } catch (e) {}
-    return null;
+  }
+
+  function clearGaCookies() {
+    try {
+      var cookies = (document.cookie || "").split(";");
+      var host = (window.location.hostname || "").toLowerCase();
+      var parts = host.split(".");
+      var domains = [""];
+      if (parts.length >= 2) {
+        domains.push(host);
+        domains.push("." + host);
+        domains.push("." + parts.slice(-2).join("."));
+      }
+      cookies.forEach(function (c) {
+        var eq = c.indexOf("=");
+        var name = (eq > -1 ? c.slice(0, eq) : c).trim();
+        if (name === "_ga" || name.indexOf("_ga_") === 0 || name === "_gid") {
+          domains.forEach(function (d) {
+            var domAttr = d ? "; domain=" + d : "";
+            document.cookie = name + "=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + domAttr;
+          });
+        }
+      });
+    } catch (e) {}
   }
 
   function canLoadGa4() {
@@ -120,8 +156,12 @@
   }
 
   function ensureGa4Loaded() {
-    if (!canLoadGa4()) return false;
+    if (!canLoadGa4()) {
+      applyGaDisableFlag(true);
+      return false;
+    }
     var id = SITE_CONFIG.ga4MeasurementId.trim();
+    applyGaDisableFlag(false);
     if (!gtagLoaded) {
       gtagLoaded = true;
       global.dataLayer = global.dataLayer || [];
@@ -159,15 +199,22 @@
   }
 
   function setConsent(granted) {
+    var next = granted ? "granted" : "denied";
+    // 保存失敗時もメモリ状態と ga-disable による撤回を最優先する
+    memoryConsent = next;
+    applyGaDisableFlag(!granted);
+    if (!granted) {
+      clearGaCookies();
+    }
     try {
-      localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
+      localStorage.setItem(CONSENT_KEY, next);
     } catch (e) {}
     if (granted) {
       ensureGa4Loaded();
     }
     removeConsentBanner();
     window.dispatchEvent(
-      new CustomEvent("atelier:consentchange", { detail: { consent: granted ? "granted" : "denied" } })
+      new CustomEvent("atelier:consentchange", { detail: { consent: next } })
     );
   }
 
@@ -271,6 +318,8 @@
   }
 
   captureUtm();
+  // 初期状態では未同意扱いのまま ga-disable を設定し、同意済み時のみ解除
+  applyGaDisableFlag(!canLoadGa4());
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       ensureGa4Loaded();
@@ -280,6 +329,29 @@
     ensureGa4Loaded();
     renderConsentBanner(false);
   }
+
+  // 複数タブ間での同意変更（特に撤回）を即座に反映
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== CONSENT_KEY) return;
+    var val = e.newValue === "granted" ? "granted" : (e.newValue === "denied" ? "denied" : null);
+    memoryConsent = val;
+    if (val === "granted") {
+      applyGaDisableFlag(false);
+      ensureGa4Loaded();
+      removeConsentBanner();
+    } else {
+      applyGaDisableFlag(true);
+      clearGaCookies();
+      if (val === null) {
+        renderConsentBanner(false);
+      } else {
+        removeConsentBanner();
+      }
+    }
+    window.dispatchEvent(
+      new CustomEvent("atelier:consentchange", { detail: { consent: val } })
+    );
+  });
 
   window.addEventListener("atelier:langchange", function () {
     if (document.getElementById("atelier-consent-banner")) {
