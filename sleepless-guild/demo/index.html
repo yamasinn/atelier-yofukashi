@@ -406,6 +406,14 @@
       animation-delay: 0.4s;
     }
 
+    .guild-loading-brand {
+      margin: 14px 0 0;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: rgba(212, 175, 55, 0.72);
+      text-transform: uppercase;
+    }
+
     @keyframes guildLanternPulse {
       0%, 100% { transform: scale(0.95); opacity: 0.7; }
       50% { transform: scale(1.06); opacity: 1; }
@@ -444,6 +452,7 @@
       <div class="guild-loading-dots" aria-hidden="true">
         <span></span><span></span><span></span>
       </div>
+      <p class="guild-loading-brand">ATELIER YOFUKASHI</p>
     </div>
   </div>
   <script>
@@ -544,8 +553,25 @@
         }, 320);
       }
 
+      // パフォーマンス計測用マーク記録（GA4へは一切送信しない）
+      function recordPerfMark(name) {
+        try {
+          if (global.performance && typeof global.performance.mark === "function") {
+            global.performance.mark("gmcs_" + name);
+            global.__gmcsPerfMarks = global.__gmcsPerfMarks || {};
+            if (global.__gmcsPerfMarks[name] == null) {
+              global.__gmcsPerfMarks[name] = global.performance.now();
+            }
+          }
+        } catch (e) {}
+      }
+      recordPerfMark("html_rendered");
+
       // メイン: Flutter の初回フレーム描画完了イベントで即座にフェードアウト
-      global.addEventListener("flutter-first-frame", dismissOverlay, { once: true });
+      global.addEventListener("flutter-first-frame", function () {
+        recordPerfMark("flutter_first_frame");
+        dismissOverlay();
+      }, { once: true });
 
       // フェイルセーフ1: ルート要素出現後、チラつき防止のため3秒待機しても first-frame が来なければ解除
       if (typeof MutationObserver === "function") {
