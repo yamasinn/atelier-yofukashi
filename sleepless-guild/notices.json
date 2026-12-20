@@ -1,12 +1,3 @@
 {
-  "notices": [
-    {
-      "id": "closed_test_welcome_202612",
-      "title": "クローズドテストへのご参加ありがとうございます！",
-      "titleEn": "Thank You for Joining the Closed Beta!",
-      "body": "『ギルドマスターは眠れない』のクローズドテストにご参加いただき、誠にありがとうございます。\n\nギルド運営の手触りや気になった点、不具合などがありましたら、ぜひお気軽にお知らせください。\nいただいたご意見をもとに、よりじっくり遊べる作品を目指して調整を進めてまいります。\n\nどうぞよろしくお願いいたします。\n— Atelier Yofukashi（夜更かし工房）",
-      "bodyEn": "Thank you so much for joining the closed beta for \"Guild Master Can't Sleep\"!\n\nIf you have any thoughts on how running your guild feels, anything that caught your eye, or any bugs you run into, please feel free to let us know anytime via Contact & Support in Settings.\nYour feedback helps us polish the game into an even richer, deeper experience.\n\nThank you for your support, and enjoy your nights at the guild!\n— Atelier Yofukashi",
-      "publishedAt": "2026-12-09T00:00:00+09:00"
-    }
-  ]
+  "notices": []
 }
