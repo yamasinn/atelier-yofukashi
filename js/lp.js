@@ -79,9 +79,8 @@
   function resolveEffectiveReleaseStatus(cfg) {
     var phase = cfg.releasePhase || cfg.releaseStatus || "coming_soon";
     var hasUrl = !!cfg.googlePlayUrl;
-    var isGuildLp = (window.location.pathname || "").toLowerCase().indexOf("/sleepless-guild") !== -1;
     if (phase === "released" && hasUrl) return "released";
-    if (phase === "preregistration" && hasUrl && isGuildLp) return "preregistration";
+    if (phase === "preregistration" && hasUrl) return "preregistration";
     return "coming_soon";
   }
 
