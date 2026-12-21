@@ -1,18 +1,36 @@
 /**
  * Atelier Yofukashi — Site Configuration & Event Tracking
  *
- * 配信開始時は `releaseStatus` を "released" に変更し、
- * `googlePlayUrl` に確認済みの Google Play ストアURLを設定してください。
+ * 正式リリース時は `releasePhase` を "preregistration" から "released" に変更してください。
+ * 必要に応じて `googlePlayUrl` に確認済みの Google Play ストアURLを設定してください。
  */
 (function (global) {
   "use strict";
 
-  var SITE_CONFIG = {
-    // "coming_soon" | "released"
-    releaseStatus: "coming_soon",
+  // "coming_soon" | "preregistration" | "released"
+  var RELEASE_PHASE = "preregistration";
 
-    // 公開後に確認済みURLを設定（空文字の間はストアリンクを表示しません）
-    googlePlayUrl: "",
+  var WORK_STATUS_BY_PHASE = {
+    coming_soon: {
+      ja: "Android 配信予定 / 基本プレイ無料・有料ガチャなし",
+      en: "Coming to Android • Free to Play • No Paid Gacha"
+    },
+    preregistration: {
+      ja: "Google Play 事前登録受付中 / 基本プレイ無料・有料ガチャなし",
+      en: "Pre-registration Open on Google Play • Free to Play • No Paid Gacha"
+    },
+    released: {
+      ja: "Android 配信中 / 基本プレイ無料・有料ガチャなし",
+      en: "Available on Android • Free to Play • No Paid Gacha"
+    }
+  };
+
+  var SITE_CONFIG = {
+    // "coming_soon" | "preregistration" | "released"
+    releasePhase: RELEASE_PHASE,
+
+    // Google Play ストアURL（事前登録・配信開始共通）
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.atelieryofukashi.sleepless_guild",
 
     // GA4 設定（ga4MeasurementId が空文字の間はタグ読み込み・送信を行いません）
     analyticsEnabled: true,
@@ -45,10 +63,7 @@
           ja: "ギルド経営シミュレーションRPG",
           en: "Guild Management RPG"
         },
-        status: {
-          ja: "Android 配信予定 / 基本プレイ無料・有料ガチャなし",
-          en: "Coming to Android • Free to Play • No Paid Gacha"
-        },
+        status: WORK_STATUS_BY_PHASE[RELEASE_PHASE] || WORK_STATUS_BY_PHASE.coming_soon,
         summary: {
           ja: "冒険者を雇い、装備を作り、勝手に出撃する仲間たちに振り回されながら破産寸前のギルドを立て直す日次進行RPG。",
           en: "Recruit quirky adventurers, craft gear, and rebuild a guild on the brink of bankruptcy—even when nobody follows your orders."
@@ -223,12 +238,14 @@
     if (existing && existing.parentNode) {
       existing.parentNode.removeChild(existing);
     }
+    document.documentElement.classList.remove("has-consent-banner");
   }
 
   function renderConsentBanner(forceShow) {
     if (!SITE_CONFIG.analyticsEnabled) return;
     if (!forceShow && getConsent() !== null) return;
     removeConsentBanner();
+    document.documentElement.classList.add("has-consent-banner");
 
     var lang = document.documentElement.lang === "en" ? "en" : "ja";
     var banner = document.createElement("div");

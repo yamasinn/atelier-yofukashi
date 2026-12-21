@@ -76,16 +76,22 @@
     }
   }
 
+  function resolveEffectiveReleaseStatus(cfg) {
+    var phase = cfg.releasePhase || cfg.releaseStatus || "coming_soon";
+    var hasUrl = !!cfg.googlePlayUrl;
+    var isGuildLp = (window.location.pathname || "").toLowerCase().indexOf("/sleepless-guild") !== -1;
+    if (phase === "released" && hasUrl) return "released";
+    if (phase === "preregistration" && hasUrl && isGuildLp) return "preregistration";
+    return "coming_soon";
+  }
+
   function applyConfig(lang) {
     var cfg = global.ATELIER_CONFIG || {};
-    var isReleased = cfg.releaseStatus === "released" && !!cfg.googlePlayUrl;
-    document.documentElement.setAttribute(
-      "data-release-status",
-      isReleased ? "released" : "coming_soon"
-    );
+    var effectiveStatus = resolveEffectiveReleaseStatus(cfg);
+    document.documentElement.setAttribute("data-release-status", effectiveStatus);
 
-    if (isReleased) {
-      document.querySelectorAll("[data-google-play-link]").forEach(function (a) {
+    if (cfg.googlePlayUrl) {
+      document.querySelectorAll("[data-google-play-link], [data-preregister-link]").forEach(function (a) {
         a.setAttribute("href", cfg.googlePlayUrl);
       });
     }
@@ -568,10 +574,46 @@
   }
 
   function initGooglePlayTracking() {
+    var lastTracked = {};
+    var DEDUPE_MS = 800;
+
+    function shouldSkipDuplicate(key) {
+      var now = Date.now();
+      if (lastTracked[key] && now - lastTracked[key] < DEDUPE_MS) {
+        return true;
+      }
+      lastTracked[key] = now;
+      return false;
+    }
+
+    // 事前登録リンククリック計測（クリック数のみ計測。Google Play上の実際の事前登録完了数とは区別する）
+    document.querySelectorAll("[data-preregister-link]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var cfg = global.ATELIER_CONFIG || {};
+        var phase = cfg.releasePhase || cfg.releaseStatus || "coming_soon";
+        if (resolveEffectiveReleaseStatus(cfg) !== "preregistration") return;
+        var placement = a.getAttribute("data-placement") || "hero";
+        var key = "prereg:" + placement;
+        if (shouldSkipDuplicate(key)) return;
+        var lang = typeof global.atelierGetLang === "function" ? global.atelierGetLang() : (document.documentElement.lang === "en" ? "en" : "ja");
+        track("google_play_preregister_click", {
+          placement: placement,
+          language: lang,
+          destination: "google_play",
+          release_phase: phase
+        });
+      });
+    });
+
+    // 正式リリース後のストアリンククリック計測（事前登録フェーズとは排他）
     document.querySelectorAll("[data-google-play-link]").forEach(function (a) {
       a.addEventListener("click", function () {
+        var cfg = global.ATELIER_CONFIG || {};
+        if (resolveEffectiveReleaseStatus(cfg) !== "released") return;
         var rawLoc = a.getAttribute("data-cta-loc") || "unknown";
         var loc = rawLoc === "mobile_sticky" ? "sticky" : (rawLoc === "download_panel" ? "footer" : rawLoc);
+        var key = "released:" + loc;
+        if (shouldSkipDuplicate(key)) return;
         track("google_play_click", { cta_location: loc });
       });
     });

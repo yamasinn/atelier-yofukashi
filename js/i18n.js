@@ -93,6 +93,18 @@
         ja: "Google Playで無料ダウンロード",
         en: "Free on Google Play"
       },
+      preregisterNotice: {
+        ja: "Google Playで事前登録受付中！",
+        en: "Pre-registration is now open on Google Play!"
+      },
+      preregisterGooglePlay: {
+        ja: "Google Playで事前登録",
+        en: "Pre-register on Google Play"
+      },
+      playFreeDemo: {
+        ja: "無料体験版をプレイ",
+        en: "Play the Free Demo"
+      },
       watchPv15s: {
         ja: "15秒でゲームを見る",
         en: "Watch 15s Trailer"
@@ -426,6 +438,10 @@
         ja: "Google Play にて配信準備中",
         en: "Coming Soon to Google Play"
       },
+      titlePrereg: {
+        ja: "Google Playで事前登録受付中！",
+        en: "Pre-registration is now open on Google Play!"
+      },
       titleReleased: {
         ja: "今すぐギルドの灯りをともそう",
         en: "Light the Guild Lantern Tonight"
@@ -433,6 +449,10 @@
       descSoon: {
         ja: "現在リリースに向けて最終調整を進めています。公開後はこのページから直接 Google Play へアクセスできるようになります。",
         en: "We're putting the finishing touches on the release. Once live, you'll be able to jump straight to Google Play from here."
+      },
+      descPrereg: {
+        ja: "Android版の事前登録を受付中です。Google Playで登録すると配信開始時に通知が届きます。第1章まで遊べるブラウザ無料体験版も公開中です。",
+        en: "Pre-registration for Android is now open on Google Play. You can also try Chapter 1 right in your browser with our free demo."
       },
       descReleased: {
         ja: "基本プレイ無料・有料ガチャなし・シングルプレイ。今すぐダウンロードして、破産寸前のギルドを立て直しましょう。",
