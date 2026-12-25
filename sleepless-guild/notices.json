@@ -1,3 +1,19 @@
 {
-  "notices": []
+  "notices": [
+    {
+      "id": "launch_celebration_202612",
+      "title": "ギルドマスター就任のお祝い",
+      "titleEn": "Congratulations on Your Appointment, Guild Master!",
+      "body": "ギルドマスター、ご就任おめでとうございます！\n\nささやかではありますが、就任祝いをご用意しました。\n\n本当はもう少し豪華なものを用意したかったのですが……。\n\nなにぶん、破産寸前ですので。\n\nそれでは、ギルドの再建をよろしくお願いします！\n\n私は少し仮眠を取ってきますね。\n\n―― ギルド受付嬢",
+      "bodyEn": "Congratulations on becoming our new Guild Master!\n\nIt's not much, but I put together a little welcome gift for you.\n\nI really wanted to get something a bit fancier, though...\n\nSadly, we're just about broke.\n\nSo I'll leave rebuilding the guild in your capable hands!\n\nI'm going to sneak off for a quick nap now.\n\n— Your Guild Receptionist",
+      "publishedAt": "2026-12-26T00:00:00+09:00",
+      "expiresAt": "2027-01-25T23:59:59+09:00",
+      "reward": {
+        "gold": 300,
+        "items": {
+          "healingPotion": 1
+        }
+      }
+    }
+  ]
 }
