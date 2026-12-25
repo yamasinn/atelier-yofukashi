@@ -8,7 +8,7 @@
   "use strict";
 
   // "coming_soon" | "preregistration" | "released"
-  var RELEASE_PHASE = "preregistration";
+  var RELEASE_PHASE = "released";
 
   var WORK_STATUS_BY_PHASE = {
     coming_soon: {
