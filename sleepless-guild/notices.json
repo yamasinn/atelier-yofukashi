@@ -16,13 +16,19 @@
       }
     },
     {
-      "id": "notice_v110_preview_202612",
-      "title": "【Ver.1.1予告】新しい地図が届きました",
-      "titleEn": "[Ver. 1.1 Preview] A New Map Has Arrived!",
-      "body": "マスター、もう寝ちゃいました？\n\n実は、ハードコアモードで第一部を制覇した\nギルドが、もう現れたそうです。\n\n……早くないですか？\n\nそんな皆さまに、新しい地図が届きました。\n\n次回のアップデートでは、第一部クリア後に\n第二の地図「封印の地」が解放されます。\n\n◆ 新たなダンジョンと3つの鍵\n◆ 強敵が待ち受ける「禁門の試練」\n◆ 新たな「夢」装備\n◆ どこまでも続く「深淵の迷宮」\n◆ 自己最高記録と歴代最強パーティの記録\n\nそのほか、各種画面の改善や\n操作性の向上も予定しています。\n\n配信までもう少しだけお待ちくださいね。\n\n……えっ、あと一回だけ？\n\nふふっ。それ、さっきも言ってましたよ？\n\n―― ギルド受付嬢",
-      "bodyEn": "Master... are you already asleep?\n\nIt seems a guild has already conquered Part 1 in Hardcore Mode.\n\n...Isn't that a little fast?\n\nFor everyone who's come so far, a new map has arrived.\n\nIn the next update, clearing Part 1 will unlock Map II: The Sealed Lands.\n\n◆ New dungeons and three keys\n◆ The Forbidden Trial, where a formidable foe awaits\n◆ New Dream gear\n◆ See how deep your guild can go in the Endless Dungeon\n◆ Track your personal bests and revisit your strongest parties\n\nWe're also planning various screen improvements and smoother controls.\n\nPlease wait just a little longer for the update.\n\n...Huh? Just one more run?\n\nHeehee. Didn't you say that last time, too?\n\n— Your Guild Receptionist",
-      "publishedAt": "2026-12-28T16:18:00+09:00",
-      "expiresAt": "2027-01-31T23:59:59+09:00"
+      "id": "notice_v110_release_202612",
+      "title": "【Ver.1.1配信開始】いよいよ、新しい地図を開く時です",
+      "titleEn": "[Ver. 1.1 Is Here!] Time to Unfold Your New Map",
+      "body": "マスター、お待たせしました！\n\n先日お届けした新しい地図、\nようやく封印が解けましたよ。\n\n第一部をクリアした皆さまは、\n第二の地図「封印の地」へ出発できます。\n\n◆ 新たなダンジョンと3つの鍵\n◆ 超難関「禁門の試練」\n◆ 新たな「夢」装備\n◆ どこまでも続く「深淵の迷宮」\n◆ 自己最高記録と歴代最強パーティの記録\n◆ Google Play Gamesの実績を8件追加\n\nそれから、皆さまからいただいた\nご意見をもとに、工房の使い勝手を改善し、\n掲示板の依頼も25件追加しました！\n\nいつもギルドを支えてくださり、\n本当にありがとうございます。\n\nアップデートを記念して、\nささやかな贈り物をご用意しました。\n\n【記念プレゼント】\n・500G\n・回復薬 ×3\n\nぜひ、冒険の準備にお役立てくださいね。\n\nまだアップデートがお済みでない方は、\nGoogle Playから最新版に更新してください。\n\nそれでは、今夜も良い冒険を。\n\n……ちなみにマスター。\n明日もお仕事ですよね？\n\n―― ギルド受付嬢",
+      "bodyEn": "Thank you for waiting, Master!\n\nRemember that new map I brought you?\nIts seal has finally been broken!\n\nOnce you've cleared Part 1, you can venture into Map II: The Sealed Lands.\n\n◆ New dungeons and three keys\n◆ The Forbidden Trial, an extraordinary challenge\n◆ New Dream gear\n◆ The Endless Dungeon, with no end in sight\n◆ Personal bests and records of your strongest parties\n◆ 8 new Google Play Games achievements\n\nWe've also listened to your feedback and made the Workshop easier to use, along with adding 25 new quests to the Quest Board!\n\nThank you so much for supporting our guild.\n\nTo celebrate the update, I've prepared a little gift for you.\n\n【Update Celebration Gift】\n・500G\n・Healing Potion ×3\n\nI hope these help you prepare for your next adventure!\n\nIf you haven't updated yet, please get the latest version from Google Play.\n\nNow then, enjoy tonight's adventure!\n\n...By the way, Master.\nYou do have work tomorrow, don't you?\n\n— Your Guild Receptionist",
+      "publishedAt": "2026-12-29T19:49:00+09:00",
+      "expiresAt": "2027-01-31T23:59:59+09:00",
+      "reward": {
+        "gold": 500,
+        "items": {
+          "healingPotion": 3
+        }
+      }
     }
   ]
 }
